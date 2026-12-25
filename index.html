@@ -3,9 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body>
-<title>Raj Quant Portfolio</title>
+<title>Rajvardhan Jadhav | Risk and quant research</title>
+<meta name="description" content="Rajvardhan Jadhav, MS Quantitative Finance and Risk Management at Temple University, May 2027. VaR backtesting, factor research, valuation and credit models with runnable demos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -123,6 +122,8 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
 .tbl td.n{white-space:nowrap}
 
 .also{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:20px}
+.feat{margin:28px 0 12px;font-size:1.05rem}
+.also .go{margin-top:12px;font:12.5px var(--mono)}
 .also article{background:var(--bg);padding:18px;min-width:0}
 .also h3{font-size:1rem}
 .also p{font-size:14px;color:var(--muted);margin:0}
@@ -202,12 +203,15 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
 .thb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #a-detail code.expr{display:block;overflow:auto;max-height:260px;white-space:pre;font:13px/1.5 var(--mono);color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 12px}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 <header class="top">
   <a class="brand" href="#top">raj<span>/quant</span></a>
   <nav aria-label="Sections">
-    <a href="#projects">projects</a>
+    <a href="#featured">featured</a>
+    <a href="#projects">demos</a>
     <a href="#brain">brain alphas</a>
     <a href="#about">about</a>
     <a href="#contact">contact</a>
@@ -216,13 +220,14 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
 
 <main id="top">
 <section class="hero">
-  <p class="eyebrow">MS Quantitative Finance and Risk Management / Temple University / May 2027</p>
+  <p class="eyebrow">Rajvardhan Jadhav / MS Quantitative Finance and Risk Management / Temple University / May 2027</p>
   <h1>Volatility, risk, and alpha research you can run in the browser.</h1>
-  <p class="lede">I'm Raj, a graduate student at Temple's Fox School of Business. Each demo below re-implements the core of a model from my GitHub repos and runs on synthetic data, so you can move the parameters and watch the result change. The second half walks through the alphas I have built on WorldQuant BRAIN.</p>
+  <p class="lede">I'm Raj, a graduate student at Temple's Fox School of Business looking for risk, quant analytics, investment and financial analyst roles from May 2027. Start with the projects below. After them come browser demos of my other repos and the alphas I have built on WorldQuant BRAIN.</p>
   <div class="hero-links">
-    <a class="btn" href="#projects">Run the models</a>
-    <a class="btn ghost" href="#brain">Read the alphas</a>
-    <a class="btn ghost" href="https://github.com/rxj0102" target="_blank" rel="noopener">github.com/rxj0102</a>
+    <a class="btn" href="#featured">See the work</a>
+    <a class="btn ghost" href="mailto:rajvardhanjadhav124@gmail.com">Email</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/rajvardhan-jadhav-03b201228" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/rxj0102" target="_blank" rel="noopener">GitHub</a>
   </div>
   <figure class="strip">
     <svg id="hero-svg" class="chart" role="img" aria-label="Simulated GARCH conditional volatility with a shock on day 150"></svg>
@@ -230,9 +235,50 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
   </figure>
 </section>
 
+<section id="featured" class="sec">
+  <p class="eyebrow">/featured</p>
+  <h2>Start here</h2>
+  <h3 class="feat">For risk and quant roles, on real data</h3>
+  <div class="also">
+    <article>
+      <h3>Which VaR models survive an honest backtest?</h3>
+      <p>Ten models, re-estimated on past data only and scored on 6,474 days from 2001 to 2026. One, GJR-GARCH-t, passes the three standard coverage tests. None passes the stricter Dynamic Quantile test.</p>
+      <p class="go"><a href="https://github.com/rxj0102/Portfolio-VaR" target="_blank" rel="noopener">Portfolio-VaR</a></p>
+    </article>
+    <article>
+      <h3>Do banks' trading VaR models hold up?</h3>
+      <p>106 bank-years of backtests read from 10-K filings. On average the models are too cautious, but 99% models were exceeded 2.5 times as often as they should be in 2007, 2008 and 2020.</p>
+      <p class="go"><a href="https://github.com/rxj0102/var-confidence-audit" target="_blank" rel="noopener">var-confidence-audit</a></p>
+    </article>
+    <article>
+      <h3>Is the option-implied pricing kernel behavioral?</h3>
+      <p>Four hypotheses written down before any estimation and tested on 815 option-implied densities. None is supported, and the write-up shows what broke along the way.</p>
+      <p class="go"><a href="https://github.com/rxj0102/behavioral-pricing-kernel" target="_blank" rel="noopener">behavioral-pricing-kernel</a></p>
+    </article>
+  </div>
+  <h3 class="feat">For finance and investment roles</h3>
+  <div class="also">
+    <article>
+      <h3>What is Five Below worth?</h3>
+      <p>An Excel model built from the 10-Ks: three linked statements, a DCF, comparable companies, a credit view and a one-page memo. One-time tariff refunds are taken out of the company and its peers.</p>
+      <p class="go"><a href="https://github.com/rxj0102/corporate-fpa-toolkit" target="_blank" rel="noopener">corporate-fpa-toolkit</a></p>
+    </article>
+    <article>
+      <h3>Would this buyout survive a bad case?</h3>
+      <p>An LBO in Excel with a debt schedule and cash sweep, checked against a Python version. The target is synthetic. In the stress case the debt is still serviced, but most of the equity is lost.</p>
+      <p class="go"><a href="https://github.com/rxj0102/buyout-underwriting-toolkit" target="_blank" rel="noopener">buyout-underwriting-toolkit</a></p>
+    </article>
+    <article>
+      <h3>How risky is the mezzanine tranche?</h3>
+      <p>A synthetic loan pool with a tranche waterfall and a loss simulation. Letting loans pay down over time cuts the expected loss from about 45% to 12%.</p>
+      <p class="go"><a href="https://github.com/rxj0102/structured-credit-cashflow-model" target="_blank" rel="noopener">structured-credit-cashflow-model</a></p>
+    </article>
+  </div>
+</section>
+
 <section id="projects" class="sec">
   <p class="eyebrow">/projects</p>
-  <h2>Every repo, simulated</h2>
+  <h2>Demos by topic</h2>
   <p class="lede">My project repos, grouped by category. Pick a tab, pick a project, and move the controls. Each demo re-implements the core idea of the repo on synthetic data generated in your browser. They show how the methods behave and are not results from the repos. A few engineering and pre-registered research projects have no demo and link straight to the code.</p>
   <div class="tabs" id="cat-tabs" role="tablist" aria-label="Project categories"></div>
   <div class="browser">
@@ -373,7 +419,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <div>
       <h3>Looking for</h3>
       <dl class="kv">
-        <dt>roles</dt><dd>Quant research, risk quant, behavioral quant</dd>
+        <dt>roles</dt><dd>Risk, quant analytics, investment and financial analyst, quant research</dd>
         <dt>start</dt><dd>After graduation, May 2027</dd>
       </dl>
     </div>
@@ -391,9 +437,11 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
 <section id="contact" class="sec">
   <p class="eyebrow">/contact</p>
   <h2>Get in touch</h2>
-  <p class="lede">Code for everything above is on GitHub.</p>
+  <p class="lede">Email is the fastest way to reach me. Code for everything above is on GitHub.</p>
   <div class="hero-links" style="margin-bottom:0">
-    <a class="btn" href="https://github.com/rxj0102" target="_blank" rel="noopener">github.com/rxj0102</a>
+    <a class="btn" href="mailto:rajvardhanjadhav124@gmail.com">rajvardhanjadhav124@gmail.com</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/rajvardhan-jadhav-03b201228" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="https://github.com/rxj0102" target="_blank" rel="noopener">github.com/rxj0102</a>
   </div>
 </section>
 </main>
@@ -1293,11 +1341,11 @@ const PROJECTS=[
  {id:'malliavin-greeks',name:'Malliavin calculus Greeks',cat:'math',kind:'malliavin',blurb:'Computes option Greeks with Malliavin integration by parts, which never differentiates the payoff and so also works for digital and barrier options.',tags:['Malliavin','Greeks','digital options']},
 
  {id:'pe-fund-performance-analytics',name:'PE fund-of-funds analytics',cat:'pe',kind:'jcurve',blurb:'Analyzes private equity funds as a fund-of-funds analyst would, on synthetic cash flows: dated IRR, MOIC, DPI, RVPI, TVPI, public market equivalent, J-curve modeling and commitment pacing.',tags:['IRR','TVPI','PME','J-curve']},
- {id:'buyout-underwriting-toolkit',name:'Buyout underwriting toolkit',cat:'pe',kind:'lbo',blurb:'Underwriting workflow for a buy-and-build platform in essential services: target sourcing, valuation, LBO structuring, bolt-on modeling, diligence tracking and an IC write-up.',tags:['LBO','roll-up','IC memo']},
+ {id:'buyout-underwriting-toolkit',name:'Buyout underwriting toolkit',cat:'pe',kind:'lbo',blurb:'Underwriting workflow for a buy-and-build platform in essential services: target sourcing, valuation, LBO structuring, bolt-on modeling, diligence tracking and an IC write-up. The LBO also comes as an Excel workbook with live formulas.',tags:['LBO','roll-up','IC memo']},
  {id:'Climate-Tech-Venture-Screening-Diligence-Toolkit',name:'Climate tech venture screening',cat:'pe',kind:'powerlaw',blurb:'Models an early-stage climate VC analyst workflow on synthetic data: pipeline screening, unit economics under technology cost uncertainty, ownership and fund-return dynamics, and IC diligence.',tags:['venture','unit economics','fund returns','synthetic']},
  {id:'endowment-ocio-toolkit',name:'Endowment OCIO toolkit',cat:'pe',kind:'spend',blurb:'Analytical workflow of an outsourced CIO for nonprofit endowments on synthetic data: long-term capital market assumptions, manager return streams, fund cash flows and simulation.',tags:['OCIO','endowment','simulation','synthetic']},
  {id:'real-estate-ma-valuation-toolkit',name:'Real estate M&A valuation',cat:'pe',kind:'cap',blurb:'Sell-side valuation of a 12-property, roughly 3,060-unit Atlanta multifamily operating company, using the methods of a real estate investment banking analyst.',tags:['cap rate','DCF','multifamily','M&A']},
- {id:'corporate-fpa-toolkit',name:'Corporate FP&A toolkit',cat:'pe',kind:'variance',blurb:'Driver-based budgeting, forecasting and variance analysis for a multi-business-unit retail company: variance bridges, rolling forecasts, indirect cash flow, scenarios and capital allocation scoring.',tags:['budgeting','variance bridge','scenarios']},
+ {id:'corporate-fpa-toolkit',name:'Corporate FP&A toolkit',cat:'pe',kind:'variance',blurb:'Includes an Excel three-statement model, DCF and memo on Five Below from its 10-Ks. The rest is synthetic: driver-based budgeting, forecasting and variance analysis for a multi-business-unit retail company: variance bridges, rolling forecasts, indirect cash flow, scenarios and capital allocation scoring.',tags:['budgeting','variance bridge','scenarios']},
  {id:'saas-fpa-financial-model',name:'SaaS FP&A model',cat:'pe',kind:'saas',blurb:'FP&A toolkit for an early-stage SaaS company: synthetic operating data, a linked three-statement model, SaaS KPIs, a budget, variance analysis and a rolling 12-month cash forecast.',tags:['SaaS KPIs','three statements','cash forecast']},
  {id:'engagement-finance-toolkit',name:'Engagement finance toolkit',cat:'pe',kind:'burn',blurb:'Simulates the financial operations of a professional services practice: time and expense tracking, budget-to-actual monitoring, draft invoicing and data-quality checks in a formula-driven Excel workbook.',tags:['budget to actual','data quality','Excel']},
  {id:'transfer-pricing-benchmarking-tool',name:'Transfer pricing benchmarking',cat:'pe',kind:'tnmm',blurb:'Comparable-company benchmarking that replicates the mechanics of a transactional net margin method study under the OECD guidelines and Treas. Reg. 1.482-5, using free public data.',tags:['TNMM','OECD','interquartile range']},
