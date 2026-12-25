@@ -123,6 +123,9 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
 
 .also{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:20px}
 .feat{margin:28px 0 12px;font-size:1.05rem}
+.also.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1160px){.also.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.also.four{grid-template-columns:minmax(0,1fr)}}
 .also .go{margin-top:12px;font:12.5px var(--mono)}
 .also article{background:var(--bg);padding:18px;min-width:0}
 .also h3{font-size:1rem}
@@ -239,7 +242,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
   <p class="eyebrow">/featured</p>
   <h2>Start here</h2>
   <h3 class="feat">For risk and quant roles, on real data</h3>
-  <div class="also">
+  <div class="also four">
     <article>
       <h3>Which VaR models survive an honest backtest?</h3>
       <p>Ten models, re-estimated on past data only and scored on 6,474 days from 2001 to 2026. One, GJR-GARCH-t, passes the three standard coverage tests. None passes the stricter Dynamic Quantile test.</p>
