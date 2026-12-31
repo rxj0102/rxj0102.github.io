@@ -26,7 +26,7 @@
   --line-2:#2b3743;
   --fg:#dae1e7;
   --muted:#8895a2;
-  --dim:#5f6c78;
+  --dim:#84919d;
   --accent:#6db3f2;
   --accent-2:#e3b062;
   --pass:#5cb88a;
@@ -129,6 +129,7 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
 .tbl td.n{white-space:nowrap}
 
 .also{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:20px}
+.more{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}.more>summary{cursor:pointer;font:500 14px var(--mono);color:var(--accent);padding:12px 0}.more>summary:hover{color:var(--fg)}.more>.sub:first-of-type{border-top:0;margin-top:0;padding-top:16px}
 .hbs{display:grid;gap:7px;margin-top:14px}.hb{display:grid;grid-template-columns:132px minmax(0,1fr) 34px;gap:10px;align-items:center;font:12.5px var(--mono);color:var(--muted)}.hb i{height:8px;background:var(--surface-2);border-radius:2px;overflow:hidden}.hb b{display:block;height:100%;background:var(--accent)}.hb em{font-style:normal;color:var(--fg);text-align:right}
 .feat{margin:28px 0 12px;font-size:1.05rem}
 .also.four{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -265,7 +266,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <article>
       <h3>Can an AI agent be trusted to find a signal?</h3>
       <p>alphaledger logs every test an agent runs and adjusts for luck. In simulated markets with a real edge, 100 random tries were confirmed half the time, against 95% for 6 ideas written down first.</p>
-      <p class="go"><a href="https://github.com/rxj0102/alphaledger" target="_blank" rel="noopener">Read the results and code</a></p>
+      <p class="go"><a href="https://quanter-site.vercel.app/research/ai-agents-and-luck" target="_blank" rel="noopener">Read the case study</a> &middot; <a href="https://github.com/rxj0102/alphaledger" target="_blank" rel="noopener">Code</a></p>
     </article>
   </div>
   <h3 class="feat">More risk and quant research, on real data</h3>
@@ -273,7 +274,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <article>
       <h3>Which VaR models survive an honest backtest?</h3>
       <p>Ten models, re-estimated on past data only and scored on 6,474 days from 2001 to 2026. One, GJR-GARCH-t, passes the three standard coverage tests. None passes the stricter Dynamic Quantile test.</p>
-      <p class="go"><a href="var-models-one-pager.pdf" target="_blank" rel="noopener">One-page summary (PDF)</a> &middot; <a href="https://github.com/rxj0102/Portfolio-VaR" target="_blank" rel="noopener">Portfolio-VaR</a></p>
+      <p class="go"><a href="https://quanter-site.vercel.app/research/var-models-backtest" target="_blank" rel="noopener">Case study</a> &middot; <a href="var-models-one-pager.pdf" target="_blank" rel="noopener">One-page PDF</a> &middot; <a href="https://github.com/rxj0102/Portfolio-VaR" target="_blank" rel="noopener">Portfolio-VaR</a></p>
     </article>
     <article>
       <h3>Do banks' trading VaR models hold up?</h3>
@@ -384,6 +385,8 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <div id="submitted"></div>
   </div>
 
+  <details class="more" id="brain-more">
+  <summary>See the details: 46 sample alphas, three ideas that failed, and two interactive charts</summary>
   <div class="sub">
     <h3>A sample of 46, in detail</h3>
     <p class="lede" style="margin-bottom:12px">A sample from my earlier work, grouped by the kind of data each alpha uses. Pick a family, sort the table, and select a row to read the full expression and see what it is built from. Figures are the values the platform reported. Families are assigned from the data fields an expression uses, and Blend means fundamental fields combined with price or volume.</p>
@@ -463,6 +466,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
       <li><b>Stacked transforms degrade.</b> Heavy group_rank layers and stacked smoothing hurt signals that work closer to raw form.</li>
     </ul>
   </div>
+  </details>
 </section>
 
 <section id="about" class="sec">
@@ -1601,6 +1605,7 @@ $('#pdetail').addEventListener('click',function(e){if(e.target.closest('#d-new')
 selectCat(CATS[0].id);
 redraws.push(drawHero,drawScores,drawF,drawP,alRender,function(){updateDemo()});
 redraws.forEach(function(f){f()});
+$('#brain-more').addEventListener('toggle',function(){if(this.open)redraws.forEach(function(f){f()})});
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){redraws.forEach(function(f){f()})},120)});
 })();
 </script>
