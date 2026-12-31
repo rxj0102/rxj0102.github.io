@@ -4,7 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rajvardhan Jadhav | Risk and quant research</title>
-<meta name="description" content="Rajvardhan Jadhav, MS Quantitative Finance and Risk Management at Temple University, May 2027. VaR backtesting, factor research, valuation and credit models with runnable demos.">
+<meta name="description" content="Rajvardhan Jadhav, MS Quantitative Finance at Temple, May 2027. Trading, risk and valuation projects on real data, with what failed as well as what held up.">
+<link rel="canonical" href="https://rxj0102.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxj0102.github.io/">
+<meta property="og:title" content="Rajvardhan Jadhav | Risk and quant research">
+<meta property="og:description" content="Rajvardhan Jadhav, MS Quantitative Finance at Temple, May 2027. Trading, risk and valuation projects on real data, with what failed as well as what held up.">
+<meta property="og:image" content="https://rxj0102.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -224,8 +231,8 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
 <main id="top">
 <section class="hero">
   <p class="eyebrow">Rajvardhan Jadhav / MS Quantitative Finance and Risk Management / Temple University / May 2027</p>
-  <h1>Volatility, risk, and alpha research you can run in the browser.</h1>
-  <p class="lede">I'm Raj, a graduate student at Temple's Fox School of Business looking for risk, quant analytics, investment and financial analyst roles from May 2027. Start with the projects below. After them come browser demos of my other repos and the alphas I have built on WorldQuant BRAIN.</p>
+  <h1>I test market ideas on real data and report what holds up.</h1>
+  <p class="lede">I'm Raj, a master's student in quantitative finance at Temple, looking for quant research, risk, investment and financial analyst roles from May 2027. The chart below is one result: 30 years of data, realistic costs, and a machine learning strategy that did not beat equal weight.</p>
   <div class="hero-links">
     <a class="btn" href="#featured">See the work</a>
     <a class="btn ghost" href="mailto:rajvardhanjadhav124@gmail.com">Email</a>
@@ -233,23 +240,34 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <a class="btn ghost" href="https://github.com/rxj0102" target="_blank" rel="noopener">GitHub</a>
   </div>
   <figure class="strip">
-    <svg id="hero-svg" class="chart" role="img" aria-label="Simulated GARCH conditional volatility with a shock on day 150"></svg>
-    <figcaption>GARCH(1,1) conditional volatility, 500 synthetic days, one -6% shock on day 150.</figcaption>
+    <svg id="hero-svg" class="chart" role="img" aria-label="Growth of 1 in excess of Treasury bills after costs, 1996 to 2026: equal weight ends at 8.8, machine learning at 6.3"></svg>
+    <figcaption>Growth of 1 in excess of Treasury bills, after costs, 13 assets, log scale. Grey is equal weight, blue is machine learning. Real backtest results from <a href="https://quanter-site.vercel.app/research/ml-views-multi-asset" target="_blank" rel="noopener">Alpha-Engine</a>.</figcaption>
   </figure>
 </section>
 
 <section id="featured" class="sec">
   <p class="eyebrow">/featured</p>
   <h2>Start here</h2>
-  <h3 class="feat">Strategy case study</h3>
-  <div class="also" style="grid-template-columns:1fr">
+  <h3 class="feat">Case studies</h3>
+  <p class="lede" style="margin-bottom:0">Full write-ups: why I chose the question, the data, the problems I ran into, the result and what I would test next.</p>
+  <div class="also">
     <article>
       <h3>A machine learning strategy that lost to equal weight</h3>
-      <p>13 assets, 30 years out of sample, realistic costs. The model ranked assets better than chance, but trading costs used up the gain and the skill faded after 2010. The page covers why I chose it, the data, the problems I ran into, what it achieved and what I would test next.</p>
-      <p class="go"><a href="https://quanter-site.vercel.app/research/ml-views-multi-asset" target="_blank" rel="noopener">Read the case study</a> &middot; <a href="https://github.com/rxj0102/Alpha-Engine" target="_blank" rel="noopener">Alpha-Engine</a></p>
+      <p>13 assets, 30 years out of sample, realistic costs. The model ranked assets better than chance, but trading costs used up the gain and the skill faded after 2010.</p>
+      <p class="go"><a href="https://quanter-site.vercel.app/research/ml-views-multi-asset" target="_blank" rel="noopener">Read the case study</a> &middot; <a href="https://github.com/rxj0102/Alpha-Engine" target="_blank" rel="noopener">Code</a></p>
+    </article>
+    <article>
+      <h3>Does VIX overstate the volatility that follows?</h3>
+      <p>Yes, in 84% of months since 1995, by 4.1 points on average. Selling that gap pays, until a crash takes a large part of it back.</p>
+      <p class="go"><a href="https://quanter-site.vercel.app/research/vix-premium-and-spy-surface" target="_blank" rel="noopener">Read the case study</a> &middot; <a href="https://github.com/rxj0102/options-vol-surface" target="_blank" rel="noopener">Code</a></p>
+    </article>
+    <article>
+      <h3>Can an AI agent be trusted to find a signal?</h3>
+      <p>alphaledger logs every test an agent runs and adjusts for luck. In simulated markets with a real edge, 100 random tries were confirmed half the time, against 95% for 6 ideas written down first.</p>
+      <p class="go"><a href="https://github.com/rxj0102/alphaledger" target="_blank" rel="noopener">Read the results and code</a></p>
     </article>
   </div>
-  <h3 class="feat">For risk and quant roles, on real data</h3>
+  <h3 class="feat">More risk and quant research, on real data</h3>
   <div class="also four">
     <article>
       <h3>Which VaR models survive an honest backtest?</h3>
@@ -294,8 +312,8 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
 
 <section id="projects" class="sec">
   <p class="eyebrow">/projects</p>
-  <h2>Demos by topic</h2>
-  <p class="lede">My project repos, grouped by category. Pick a tab, pick a project, and move the controls. Each demo re-implements the core idea of the repo on synthetic data generated in your browser. They show how the methods behave and are not results from the repos. A few engineering and pre-registered research projects have no demo and link straight to the code.</p>
+  <h2>Try the methods</h2>
+  <p class="lede">Move the controls to see how a method behaves. Every demo runs on synthetic data generated in your browser, so these are teaching tools and not results. The first tab has eight to start with; the others cover the rest of my repos.</p>
   <div class="tabs" id="cat-tabs" role="tablist" aria-label="Project categories"></div>
   <div class="browser">
     <ul class="plist" id="plist" aria-label="Projects in this category"></ul>
@@ -462,7 +480,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
 </section>
 </main>
 
-<footer>Demos run on synthetic data generated in your browser and illustrate methods. They are not performance claims. BRAIN figures are the latest values I recorded from the platform.</footer>
+<footer>Demos run on synthetic data generated in your browser and illustrate methods. The chart at the top is a real backtest. None of this is investment advice. BRAIN figures are the latest values I recorded from the platform.</footer>
 </div>
 
 <script>
@@ -682,10 +700,10 @@ function updateDemo(){
   try{paintSpec(kind.run(readVals(kind,p),mkCtx(cur.seed),p))}catch(err){$('#d-extra').innerHTML='<div class="alert bad">This demo hit an error for these settings. Move a control to try again.</div>'}
 }
 function renderTabs(){
-  $('#cat-tabs').innerHTML=CATS.map(c=>'<button type="button" role="tab" data-cat="'+c.id+'" aria-selected="'+(c.id===cur.cat)+'">'+esc(c.name)+' <span>'+PROJECTS.filter(p=>p.cat===c.id).length+'</span></button>').join('');
+  $('#cat-tabs').innerHTML=CATS.map(c=>'<button type="button" role="tab" data-cat="'+c.id+'" aria-selected="'+(c.id===cur.cat)+'">'+esc(c.name)+' <span>'+PROJECTS.filter(p=>inCat(p,c.id)).length+'</span></button>').join('');
 }
 function renderList(){
-  $('#plist').innerHTML=PROJECTS.filter(p=>p.cat===cur.cat).map(p=>'<li><button type="button" data-id="'+esc(p.id)+'" aria-current="'+(p.id===cur.id)+'">'+esc(p.name)+'</button></li>').join('');
+  $('#plist').innerHTML=PROJECTS.filter(p=>inCat(p,cur.cat)).map(p=>'<li><button type="button" data-id="'+esc(p.id)+'" aria-current="'+(p.id===cur.id)+'">'+esc(p.name)+'</button></li>').join('');
 }
 function renderDetail(){
   const p=curProject(),kind=KINDS[p.kind],url='https://github.com/rxj0102/'+p.id+(BRANCH[p.id]?'/tree/'+BRANCH[p.id]:'');
@@ -696,7 +714,7 @@ function renderDetail(){
   updateDemo();
   if(p.kind==='nodemo'){const d=$('#pdetail .demo');if(d)d.remove()}
 }
-function selectCat(id){cur.cat=id;const first=PROJECTS.find(p=>p.cat===id);cur.id=first.id;cur.seed=1;renderTabs();renderList();renderDetail()}
+function selectCat(id){cur.cat=id;const first=PROJECTS.find(p=>inCat(p,id));cur.id=first.id;cur.seed=1;renderTabs();renderList();renderDetail()}
 function selectProject(id){cur.id=id;cur.seed=1;const st=$('#plist').scrollTop;renderList();$('#plist').scrollTop=st;renderDetail()}
 
 /* ---------- demo kinds: volatility and derivatives ---------- */
@@ -1312,7 +1330,10 @@ KINDS.probq={rand:true,
 
 
 /* ---------- categories and projects ---------- */
+const PICKS=['Portfolio-VaR','Volatility-Forecast-HAR','Alpha-Engine','options-vol-surface','factor-research','stat-arb-pairs','13f-timestamp-alpha','structured-credit-cashflow-model'];
+const inCat=(p,id)=>id==='pick'?PICKS.includes(p.id):p.cat===id;
 const CATS=[
+ {id:'pick',name:'Best place to start'},
  {id:'vol',name:'Volatility and derivatives'},
  {id:'risk',name:'Risk and credit'},
  {id:'trade',name:'Trading and ML'},
@@ -1377,17 +1398,23 @@ const PROJECTS=[
  {id:'limit-order-book-matching-engine',name:'Limit order book matching engine',cat:'trade',kind:'nodemo',blurb:'lobkit: a C++20 matching engine and replay harness, run on a full real Nasdaq ITCH day: every message decoded, and top of book identical to a separate Python rebuild from the raw feed at 2.6 million updates across five stocks. Real data also found a price band bug.',tags:['C++20','matching engine','ITCH','market making']},
  {id:'quanter-pipeline',name:'Paper-trading pipeline',cat:'trade',kind:'nodemo',blurb:'A daily job that runs one strategy with stated costs, labels every day as in-sample, out-of-sample or paper trading, keeps an append-only paper log and flags decay against the out-of-sample range.',tags:['paper trading','costs','decay check','GitHub Actions']},
  {id:'alphaledger',name:'alphaledger: research integrity for AI agents',cat:'trade',kind:'nodemo',blurb:'A research integrity layer for AI agents that search for alpha. Every signal an agent tests goes through an MCP gateway into a signed, append-only ledger, with a hidden holdout, leak audits and Sharpe ratios deflated for the effective number of trials. In a controlled study on 20 synthetic markets with a real edge, an agent that tried 100 random signals had its best pick certified 50 percent of the time, against 95 percent for 6 pre-registered hypotheses, with no false certifications on 20 noise markets. On 49 real US industry portfolios from 1990 to 2026 neither pick was certified, and the blind pick lost money on the 2019 to 2026 holdout.',tags:['backtest overfitting','deflated Sharpe','MCP gateway','LLM agents']},
- {id:'sentinel',name:'Sentinel behavioral alpha platform',cat:'alt',kind:'nodemo',blurb:'Behavioral alpha and risk platform on free data only: signals, portfolio construction, stress tests and monitoring. Hypotheses are pre-registered. The first real rebuild showed free stock data loses 39 percent of 2005 index member days to survivorship, so the signs were tested on published CRSP portfolios instead: none of four is confirmed for 2005 to 2022, though three were significant before 2005.',tags:['behavioral finance','pre-registration','free data','risk']},
+ {id:'sentinel',name:'Sentinel behavioral alpha platform',cat:'alt',kind:'nodemo',blurb:'Behavioral alpha and risk platform on free data only: signals, portfolio construction, stress tests and monitoring. Hypotheses are pre-registered. The first real rebuild showed free stock data loses 38 percent of 2005 index member days to survivorship, so the signs were tested on published CRSP portfolios instead: none of four is confirmed for 2005 to 2022, though three were significant before 2005.',tags:['behavioral finance','pre-registration','free data','risk']},
  {id:'behavioral-pricing-kernel',name:'Behavioral pricing kernel',cat:'vol',kind:'nodemo',blurb:'Asks whether a behavioral stochastic discount factor, probability weighting plus a sentiment shift, explains the shape of the S&P 500 empirical pricing kernel better than CRRA and habit benchmarks, and whether the distortion predicts returns. Pre-registered and tested on 815 option-implied densities from 2007 to 2026: probability weighting beats CRRA out of sample but not a habit-style benchmark, and the distortion neither tracks sentiment nor predicts returns. A later audit found that on 14 dates a few impossible simulated crashes decided the fit on their own. With the simulated variance bounded, every model fits better, a risk aversion that moves with recent losses fits best at both horizons, and probability weighting no longer beats CRRA, though the fitted distortion still overweights tail events on most dates.',tags:['pricing kernel','options','behavioral SDF','pre-registration']}
 ];
 const BRANCH={}; // every repo links to its default branch; the old working branches are merged into main
 
+/* quarterly values from Alpha-Engine results/daily_returns.csv, in excess of the bill rate */
+var HERO={"ew":[1,1.052,1.015,1.13,1.22,1.172,1.264,1.268,1.185,1.305,1.348,1.432,1.416,1.596,1.694,1.675,1.673,1.539,1.386,1.457,1.258,1.37,1.408,1.302,1.166,1.246,1.236,1.397,1.445,1.602,1.66,1.679,1.711,1.816,1.821,1.867,1.961,1.962,2.04,1.986,2.01,2.09,2.105,2.194,2.25,2.244,2.099,2.133,1.922,1.558,1.449,1.693,1.92,1.998,2.093,1.948,2.145,2.322,2.467,2.449,2.197,2.417,2.64,2.545,2.691,2.698,2.89,2.915,3.103,3.296,3.389,3.534,3.466,3.448,3.493,3.539,3.252,3.333,3.348,3.533,3.707,3.801,3.941,4.038,4.263,4.51,4.482,4.643,4.796,4.091,4.596,4.699,4.659,4.989,3.866,4.834,4.989,5.735,6.158,6.705,6.69,7.008,6.974,6.154,5.738,6.118,6.304,6.478,6.329,6.726,7.117,7.062,7.209,7.059,6.889,7.207,7.554,7.643,8.081,8.649,8.759],"ml":[1,1.017,0.986,1.077,1.167,1.187,1.305,1.31,1.221,1.365,1.344,1.387,1.368,1.558,1.621,1.647,1.559,1.504,1.384,1.439,1.266,1.384,1.441,1.37,1.227,1.27,1.262,1.448,1.498,1.645,1.702,1.705,1.662,1.809,1.843,1.89,1.885,1.917,1.997,1.928,1.98,2.016,2.02,2.075,2.146,2.164,1.931,2.005,1.905,1.671,1.584,1.835,2.035,2.071,2.156,2.001,2.192,2.327,2.442,2.449,2.196,2.371,2.528,2.528,2.642,2.629,2.861,2.855,3.025,3.238,3.233,3.352,3.348,3.528,3.494,3.482,3.308,3.382,3.376,3.443,3.632,3.738,3.873,3.98,4.12,4.389,4.343,4.319,4.306,3.904,4.131,4.236,4.199,4.525,3.803,4.501,4.814,5.4,5.588,5.99,5.981,6.234,6.04,5.427,4.938,5.26,5.219,5.402,5.229,5.563,5.928,5.863,6.178,6.073,5.86,5.944,6.127,6.068,6.076,6.453,6.296]};
 function drawHero(){
-  var svg=$('#hero-svg'),sim=garch(0.09,0.89,0.16,true,normals(11,500)),W=wid(svg),H=130,ml=40,mr=6,N=500;
-  var x=sc(0,N-1,ml,W-mr),vmax=Math.max.apply(null,sim.sg),vm=Math.max(10,Math.ceil(vmax/10)*10),y=sc(0,vm,108,8),h='';
-  [0,vm/2,vm].forEach(function(v){h+=ln(ml,y(v),W-mr,y(v),'grid')+tx(ml-6,y(v)+3.5,v.toFixed(0)+'%','end')});
-  var pts=sim.sg.map(function(v,i){return[x(i),y(v)]});
-  h+=pth(pts.concat([[x(N-1),y(0)],[x(0),y(0)]]),'area-acc',true)+pth(pts,'ln s-acc');
+  var svg=$('#hero-svg'),W=wid(svg),H=220,ml=30,mr=W<560?8:130,N=HERO.ew.length,h='';
+  var x=sc(0,N-1,ml,W-mr),y=sc(Math.log(0.8),Math.log(10),190,10);
+  [1,2,4,8].forEach(function(v){h+=ln(ml,y(Math.log(v)),W-mr,y(Math.log(v)),'grid')+tx(ml-8,y(Math.log(v))+3.5,String(v),'end')});
+  [2000,2005,2010,2015,2020,2025].forEach(function(v){h+=tx(x((v-1996.75)*4),208,String(v),'middle')});
+  [['ew','Equal weight','s-muted'],['ml','Machine learning','s-acc']].forEach(function(k){
+    var p=HERO[k[0]].map(function(v,i){return[x(i),y(Math.log(v))]});
+    h+=pth(p,'ln '+k[2]);
+    if(W>=560)h+=tx(W-mr+8,p[N-1][1]+3.5,k[1],'start');
+  });
   mount(svg,W,H,h);
 }
 
