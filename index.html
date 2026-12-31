@@ -73,6 +73,9 @@ h1{font-size:clamp(44px,5.7vw,80px);font-weight:680;font-stretch:88%;letter-spac
 .bar{display:flex;align-items:center;gap:14px;width:calc(100% - 96px)}
 .bar i{display:block;height:34px;background:var(--blue);flex:none}
 .bar b{font-size:22px;font-weight:640;letter-spacing:-.015em;white-space:nowrap}
+.comp h3{font-size:21px;line-height:1.25;letter-spacing:-.015em}.comp .l p{margin-top:3px}
+.comp .l{padding-top:18px;padding-bottom:20px}.comp .r{padding-left:36px;gap:6px 22px;flex-wrap:wrap}
+.rk{font-size:34px;font-weight:640;font-stretch:88%;letter-spacing:-.03em;line-height:1;color:var(--blue);white-space:nowrap}.rk small{font-size:.56em;font-weight:500;letter-spacing:-.01em;color:var(--soft);font-stretch:100%}
 .note{color:var(--soft);padding:22px calc(var(--pad) + 43%) 0 var(--pad);border-top:1px solid var(--rule)}
 
 .open .l,.open .r{padding-top:72px;padding-bottom:28px}
@@ -212,6 +215,7 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
   .res .l{padding-top:20px;padding-bottom:14px}.res .r{padding:14px var(--pad) 14px 0}.bar i{height:24px}.res{border-top:0}.note{padding:22px var(--pad) 0}
   .open .l{padding-top:60px;padding-bottom:24px}.open .r{display:none}
   .job{border-top:0}.job .l{padding-bottom:22px}.job .r{padding-top:18px;padding-bottom:26px}
+  .comp .r{padding:12px var(--pad)}
   .plain{padding-top:72px}
   .browser{grid-template-columns:minmax(0,1fr);gap:28px}.plist{position:static;max-height:230px}
   .bars,.about,.sub-head{grid-template-columns:minmax(0,1fr)}
@@ -229,6 +233,7 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
   <a class="brand" href="#top">Raj Jadhav</a>
   <nav aria-label="Main">
     <a href="#featured">Work</a>
+    <a href="#competitions">Competitions</a>
     <a href="#projects">Demos</a>
     <a href="#brain">BRAIN</a>
     <a href="#about">About</a>
@@ -241,7 +246,7 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
   <div class="split hero">
     <div class="l">
       <h1>I test market ideas and report what holds up.</h1>
-      <p>I'm a master's student in quantitative finance at Temple University, looking for quant research, risk and investment roles from May 2027.</p>
+      <p>I'm a master's student in quantitative finance at Temple University, looking for quant research, risk and investment roles from May 2027. I rank in the <a href="#competitions">top 10% of six contests</a> set by CFM, QRT and Crédit Agricole Assurances.</p>
       <div class="acts">
         <a class="btn main" href="mailto:rajvardhanjadhav124@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/rajvardhan-jadhav-03b201228">LinkedIn</a>
@@ -277,6 +282,38 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
     <div class="r"><div class="bar"><i style="width:19.3%"></i><b>t = 3.4</b></div></div>
   </div>
   <p class="full note">I chose these from many tests. The ones that failed are written up on my GitHub too. A large t is also not a profit: the S&P 400 jump is over before you can trade it.</p>
+
+  <section id="competitions" aria-labelledby="comp-h">
+  <div class="split open">
+    <div class="l"><h2 class="h2" id="comp-h">Competitions</h2><p>Contests set by quant funds and an insurer, entered on my own. These are my six places in the top 10%, out of nine entries.</p></div>
+    <div class="r"><p>Where I rank</p></div>
+  </div>
+  <div class="split res comp">
+    <div class="l"><h3>Insurance premium prediction</h3><p>Crédit Agricole Assurances</p></div>
+    <div class="r"><span class="rk">2 <small>of 426</small></span><span>Top 0.5%</span></div>
+  </div>
+  <div class="split res comp">
+    <div class="l"><h3>Liquid asset performance</h3><p>QRT</p></div>
+    <div class="r"><span class="rk">7 <small>of 514</small></span><span>Top 1.4%</span></div>
+  </div>
+  <div class="split res comp">
+    <div class="l"><h3>Auction volume prediction</h3><p>CFM</p></div>
+    <div class="r"><span class="rk">6 <small>of 234</small></span><span>Top 2.6%</span></div>
+  </div>
+  <div class="split res comp">
+    <div class="l"><h3>Guess the stock</h3><p>CFM</p></div>
+    <div class="r"><span class="rk">15 <small>of 236</small></span><span>Top 6.4%</span></div>
+  </div>
+  <div class="split res comp">
+    <div class="l"><h3>End-of-day stock moves</h3><p>CFM</p></div>
+    <div class="r"><span class="rk">22 <small>of 305</small></span><span>Top 7.2%</span></div>
+  </div>
+  <div class="split res comp">
+    <div class="l"><h3>Volatility prediction</h3><p>CFM</p></div>
+    <div class="r"><span class="rk">2 <small>of 24</small></span><span>Top 8.3%</span></div>
+  </div>
+  <p class="full note">Public leaderboards, read on December 31, 2026. <a href="https://quanter-site.vercel.app/competitions">How each entry works, and what to be careful about</a></p>
+  </section>
 
   <section id="featured" aria-labelledby="work-h">
   <div class="split open">
