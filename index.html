@@ -3,319 +3,352 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rajvardhan Jadhav | Risk and quant research</title>
-<meta name="description" content="Rajvardhan Jadhav, MS Quantitative Finance at Temple, May 2027. Trading, risk and valuation projects on real data, with what failed as well as what held up.">
+<title>Raj Jadhav | Quant research and risk</title>
+<meta name="description" content="Raj Jadhav, master's student in quantitative finance at Temple University, graduating May 2027. Trading, risk and valuation projects on real data, with what failed as well as what held up.">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="https://rxj0102.github.io/">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rxj0102.github.io/">
-<meta property="og:title" content="Rajvardhan Jadhav | Risk and quant research">
-<meta property="og:description" content="Rajvardhan Jadhav, MS Quantitative Finance at Temple, May 2027. Trading, risk and valuation projects on real data, with what failed as well as what held up.">
+<meta property="og:title" content="Raj Jadhav | Quant research and risk">
+<meta property="og:description" content="Raj Jadhav, master's student in quantitative finance at Temple University, graduating May 2027. Trading, risk and valuation projects on real data, with what failed as well as what held up.">
 <meta property="og:image" content="https://rxj0102.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: single column, left aligned. Each project is a text column beside a live demo panel. Dark only, hairline structure, mono for data. */
+@font-face{font-family:Archivo;src:url(fonts/archivo-variable.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+/* One line runs down the page. Left is the question, right is what the test showed. Blue marks
+   results and links, the same way it does on Quanter. */
 :root{
-  color-scheme:dark;
-  --bg:#0a0d10;
-  --surface:#0f1419;
-  --surface-2:#141a21;
-  --line:#1e2730;
-  --line-2:#2b3743;
-  --fg:#dae1e7;
-  --muted:#8895a2;
-  --dim:#84919d;
-  --accent:#6db3f2;
-  --accent-2:#e3b062;
-  --pass:#5cb88a;
-  --pass-bg:#10261d;
-  --pass-line:#24533f;
-  --fail:#e07a66;
-  --fail-bg:#2a1612;
-  --fail-line:#5c2c23;
-  --g1:#6db3f2;
-  --g2:#e3b062;
-  --g3:#7fcaa6;
-  --g4:#b79cf0;
-  --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --paper:#fff;--ink:#131b2e;--soft:#525d75;--rule:#ccd4e2;--seen:#7d889e;--tint:#e9eefb;--blue:#2338c4;
+  --pad:max(24px,calc((100vw - 1240px)/2));
+  --split:calc(var(--pad) + .57*(100% - 2*var(--pad)));
+  /* names used by the demo charts */
+  --bg:var(--paper);--surface:#fff;--surface-2:#f1f4fb;--line:#dde3ee;--line-2:#b4bfd2;--fg:var(--ink);--muted:var(--soft);--dim:#66718a;
+  --accent:var(--blue);--accent-2:#b85a00;--pass:#0a7550;--pass-bg:#e6f5ee;--pass-line:#a9d8c3;--fail:#bd2636;--fail-bg:#fcecee;--fail-line:#efb9c0;
+  --g1:#2338c4;--g2:#b85a00;--g3:#0c7f86;--g4:#7d4bc9;--pink:#b8327a;
+  --sans:Archivo,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{background:var(--bg);color:var(--fg);font:15px/1.65 var(--sans);padding-inline:clamp(16px,4vw,40px);padding-block:0;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-code,.mono{font-family:var(--mono)}
-.wrap{max-width:1080px;margin-inline:auto}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:640;letter-spacing:-.022em;line-height:1.08;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+button,select,input,textarea{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;z-index:9}
+.soft{color:var(--soft)}
 
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:baseline;gap:8px 18px;flex-wrap:wrap;padding-block:14px;background:var(--bg);border-bottom:1px solid var(--line);font:13px var(--mono)}
-.brand{color:var(--fg);text-decoration:none;font-weight:500}
-.brand span{color:var(--dim)}
-.top nav{display:flex;gap:6px 18px;flex-wrap:wrap}
-.top nav a{color:var(--muted);text-decoration:none}
-.top nav a:hover{color:var(--fg)}
+.head{padding:22px var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 32px}
+.brand{color:var(--ink);text-decoration:none;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.head nav{display:flex;flex-wrap:wrap;gap:0 26px}
+.head nav a{color:var(--ink);text-decoration:none;font-size:16px;padding:8px 0}
+.head nav a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:6px}
 
-.hero{padding-block:72px 40px}
-.eyebrow{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
-h1{font:500 clamp(2rem,5.2vw,3.5rem)/1.08 var(--sans);letter-spacing:-.025em;margin:0 0 20px;max-width:22ch;text-wrap:balance}
-h2{font:500 clamp(1.5rem,3vw,2rem)/1.2 var(--sans);letter-spacing:-.015em;margin:0 0 12px;text-wrap:balance}
-h3{font:500 1.15rem/1.3 var(--sans);letter-spacing:-.01em;margin:0 0 10px}
-p{margin:0 0 12px}
-.lede{color:var(--muted);max-width:64ch;font-size:16px}
-.hero-links{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 36px}
-.btn{display:inline-block;font:500 13px var(--mono);padding:9px 14px;border:1px solid var(--accent);border-radius:4px;color:var(--bg);background:var(--accent);text-decoration:none}
-.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line-2)}
-.btn.ghost:hover{border-color:var(--muted)}
-.strip{margin:0;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:14px 14px 10px}
-.strip figcaption{font:12px var(--mono);color:var(--dim);margin-top:6px}
+.sheet{background:linear-gradient(90deg,var(--paper) calc(var(--split) - 1px),var(--blue) calc(var(--split) - 1px),var(--blue) calc(var(--split) + 1px),var(--tint) calc(var(--split) + 1px))}
+.split{display:grid;grid-template-columns:var(--split) minmax(0,1fr)}
+.l{padding:0 48px 0 var(--pad);min-width:0}
+.r{padding:0 var(--pad) 0 36px;min-width:0}
+.hero .l{padding-top:64px;padding-bottom:40px}
+.hero .r{padding-top:76px;padding-bottom:40px;display:flex;flex-direction:column;justify-content:flex-end}
+h1{font-size:clamp(44px,5.7vw,80px);font-weight:680;font-stretch:88%;letter-spacing:-.035em;line-height:.97}
+.hero .l p{margin-top:24px;font-size:20px;line-height:1.5;max-width:54ch}
+.hero .r p{font-size:18px;max-width:42ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px 12px;margin-top:28px;align-items:center}
+.btn{display:inline-block;font-weight:600;font-size:16px;padding:10px 18px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:3px;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}.btn.main:hover{background:var(--ink);border-color:var(--ink)}
 
-.sec{padding-block:56px;border-top:1px solid var(--line)}
-.sec>.lede{margin-bottom:8px}
+/* The evidence map */
+#map{position:relative;margin:0 var(--pad)}
+#map .axis-l{position:absolute;bottom:0;font-size:14px;color:var(--soft);transform:translateX(-50%)}
+#map .side{position:absolute;top:0;font-weight:640;font-size:16px;white-space:nowrap}
+#map .side.y{color:var(--blue)}
+.pt{position:absolute;display:flex;align-items:center;gap:8px;height:30px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;font-size:14.5px;line-height:1;white-space:nowrap}
+.pt i{flex:none;width:13px;height:13px;border-radius:50%;background:var(--ink)}
+.pt.y i{background:var(--blue)}
+.pt.back{flex-direction:row-reverse}
+.pt:hover span{text-decoration:underline;text-underline-offset:3px}
+.pt[aria-pressed=true]{font-weight:700}
+.pt[aria-pressed=true] i{box-shadow:0 0 0 3px #fff,0 0 0 5.5px currentColor}
+.pt.y[aria-pressed=true]{color:var(--blue)}
+.read .l,.read .r{padding-top:26px;padding-bottom:64px;min-height:210px}
+.read h2{font-size:clamp(24px,2.5vw,34px);max-width:24ch}
+.read .l p{margin-top:12px;color:var(--soft)}
+.read .r .t{font-size:clamp(36px,3.6vw,50px);font-weight:640;font-stretch:88%;letter-spacing:-.03em;line-height:1;color:var(--blue)}
+.read.no .r .t{color:var(--ink)}
+.read .r p{margin-top:12px;max-width:46ch}
 
-.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 36px;padding-block:40px;border-top:1px solid var(--line);align-items:start}
-.proj:first-of-type{border-top:0}
-.proj-text{min-width:0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;padding:0;list-style:none}
-.tags li{font:11.5px var(--mono);color:var(--muted);border:1px solid var(--line-2);border-radius:3px;padding:2px 7px}
-.try{font-size:14px;color:var(--muted);border-left:2px solid var(--line-2);padding-left:12px;margin-top:16px}
-.repo{font:12.5px var(--mono)}
-@media (max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}}
+.open .l,.open .r{padding-top:72px;padding-bottom:28px}
+.h2{font-size:clamp(32px,3.6vw,48px)}
+.open p{margin-top:14px;max-width:56ch;color:var(--soft)}
+.open .r{display:flex;align-items:flex-end}.open .r p{color:var(--ink);font-weight:600;margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.seg button,.tabs button,.bs{font-size:15px;padding:7px 14px;border:1px solid var(--line-2);background:var(--paper);color:var(--ink);cursor:pointer;border-radius:3px}
+.seg button:hover,.tabs button:hover,.bs:hover{border-color:var(--ink)}
+.seg button[aria-pressed=true],.tabs button[aria-selected=true],.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 
-.demo{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;min-width:0}
-.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 22px;margin-bottom:14px}
-.ctl label{display:flex;flex-direction:column;gap:5px;font:12px var(--mono);color:var(--muted)}
+.job{border-top:1px solid var(--rule)}
+.job[hidden]{display:none}
+.job .l{padding-top:28px;padding-bottom:32px}
+.job .r{padding-top:28px;padding-bottom:32px}
+.job h3{font-size:clamp(23px,2.1vw,29px);max-width:27ch}
+.job .l p{margin-top:12px;max-width:58ch;color:var(--soft)}
+.job .links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:16px;font-size:16px}
+.fig{font-size:clamp(34px,3.5vw,50px);font-weight:640;font-stretch:88%;letter-spacing:-.03em;line-height:1.02;color:var(--blue)}
+.fig small{font-size:.5em;font-weight:500;letter-spacing:-.01em;color:var(--soft);font-stretch:100%}
+.job .r p{margin-top:10px;max-width:40ch}
+.all{padding:26px var(--pad) 72px}
+
+.plain{padding:96px var(--pad) 0}
+.edge{border-top:1.5px solid var(--ink)}
+.lede{margin-top:16px;font-size:20px;line-height:1.5;max-width:62ch;color:var(--soft)}
+
+/* Demos */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 28px}
+.tabs button span{opacity:.7;margin-left:4px}
+.browser{display:grid;grid-template-columns:250px minmax(0,1fr);gap:0 56px;align-items:start}
+.plist{list-style:none;position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;border-top:1.5px solid var(--ink)}
+.plist li{border-bottom:1px solid var(--rule)}
+.plist button{display:block;width:100%;text-align:left;font-size:16px;line-height:1.35;color:var(--soft);background:none;border:0;padding:11px 0;cursor:pointer}
+.plist button:hover{color:var(--ink)}
+.plist button[aria-current=true]{color:var(--blue);font-weight:640}
+.pd-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 20px;margin-bottom:12px}
+.pd-head h3{font-size:28px}
+.repo{font-size:16px}
+.pd-blurb{max-width:74ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:14px}.tags li{font-size:14px;color:var(--soft);background:var(--surface-2);border-radius:3px;padding:3px 9px}
+.try{margin-top:12px;max-width:74ch;color:var(--soft)}
+.demo{margin-top:26px;border-top:1.5px solid var(--ink);padding-top:20px;min-width:0}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px 32px;margin-bottom:22px}
+.ctl label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--soft)}
 .ctl label span{display:flex;justify-content:space-between;gap:8px}
-.ctl output{color:var(--fg)}
-.ctl label.chk{flex-direction:row;align-items:center;gap:8px}
-input[type=range]{width:100%;accent-color:var(--accent);margin:0}
-select{font:12.5px var(--mono);background:var(--surface-2);color:var(--fg);border:1px solid var(--line-2);border-radius:4px;padding:6px 8px}
-.bs{font:12.5px var(--mono);background:var(--surface-2);color:var(--fg);border:1px solid var(--line-2);border-radius:4px;padding:6px 10px;cursor:pointer;align-self:end}
-.bs:hover{border-color:var(--muted)}
-.stats{display:flex;flex-wrap:wrap;gap:4px 22px;font:12px var(--mono);color:var(--muted);margin-top:12px}
-.stats b{color:var(--fg);font-weight:500}
-.fine{font:11.5px/1.5 var(--mono);color:var(--dim);margin:12px 0 0}
-svg.chart{width:100%;height:auto;display:block;overflow:visible}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font:11.5px var(--mono);color:var(--muted);margin-bottom:8px}
-.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.alert{font:12px var(--mono);margin-top:10px;padding:7px 10px;border-radius:4px;border:1px solid var(--line-2);color:var(--muted)}
-.alert.bad{color:var(--fail);border-color:var(--fail-line);background:var(--fail-bg)}
-.alert.good{color:var(--pass);border-color:var(--pass-line);background:var(--pass-bg)}
-
-/* svg classes */
-.tk{font:10.5px var(--mono);fill:var(--muted)}
-.tk.dim{fill:var(--dim)}
-.tk.fg{fill:var(--fg)}
-.grid{stroke:var(--line);stroke-width:1}
-.axis{stroke:var(--line-2);stroke-width:1}
-.spike{fill:none;stroke:var(--dim);stroke-width:1}
-.ln{fill:none;stroke-width:1.6;stroke-linejoin:round}
-.ln.thin{stroke-width:1.2}
-.ln.dash{stroke-dasharray:4 4}
-.s-acc{stroke:var(--accent)}.s-acc2{stroke:var(--accent-2)}.s-g3{stroke:var(--g3)}.s-fail{stroke:var(--fail)}.s-pass{stroke:var(--pass)}.s-muted{stroke:var(--muted)}.s-dim{stroke:var(--dim)}
-.f-acc{fill:var(--accent)}.f-acc2{fill:var(--accent-2)}.f-g3{fill:var(--g3)}.f-fail{fill:var(--fail)}.f-pass{fill:var(--pass)}.f-muted{fill:var(--muted)}.f-dim{fill:var(--dim)}
-.f-g1{fill:var(--g1)}.f-g2{fill:var(--g2)}.f-g4{fill:var(--g4)}
-.area-acc{fill:var(--accent);fill-opacity:.14;stroke:none}
-.area-pass{fill:var(--pass);fill-opacity:.16;stroke:none}
-
-.pill{display:inline-block;font:500 10.5px var(--mono);padding:1px 6px;border-radius:3px;border:1px solid;vertical-align:middle;margin-left:6px;letter-spacing:.02em}
-.pill.ok{color:var(--pass);border-color:var(--pass-line);background:var(--pass-bg)}
-.pill.bad{color:var(--fail);border-color:var(--fail-line);background:var(--fail-bg)}
-.scroll{overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;font:12.5px var(--mono)}
-.tbl th{font-weight:500;color:var(--muted);text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line-2);white-space:nowrap}
-.tbl td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl td.n{white-space:nowrap}
-
-.also{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:20px}
-.more{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}.more>summary{cursor:pointer;font:500 14px var(--mono);color:var(--accent);padding:12px 0}.more>summary:hover{color:var(--fg)}.more>.sub:first-of-type{border-top:0;margin-top:0;padding-top:16px}
-.hbs{display:grid;gap:7px;margin-top:14px}.hb{display:grid;grid-template-columns:132px minmax(0,1fr) 34px;gap:10px;align-items:center;font:12.5px var(--mono);color:var(--muted)}.hb i{height:8px;background:var(--surface-2);border-radius:2px;overflow:hidden}.hb b{display:block;height:100%;background:var(--accent)}.hb em{font-style:normal;color:var(--fg);text-align:right}
-.feat{margin:28px 0 12px;font-size:1.05rem}
-.also.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:1160px){.also.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.also.four{grid-template-columns:minmax(0,1fr)}}
-.also .go{margin-top:12px;font:12.5px var(--mono)}
-.also article{background:var(--bg);padding:18px;min-width:0}
-.also h3{font-size:1rem}
-.also p{font-size:14px;color:var(--muted);margin:0}
-
-.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;font:12.5px var(--mono);margin:16px 0 0}
-.kv dt{color:var(--muted)}
-.kv dd{margin:0}
-.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 36px;margin-top:24px}
-.spec>div{min-width:0}
-.spec h3{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-
-.sub{padding-top:40px;margin-top:40px;border-top:1px solid var(--line)}
-.sub>.sub-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 36px;align-items:start}
-@media (max-width:860px){.sub>.sub-head{grid-template-columns:minmax(0,1fr)}}
-
-.alpha{padding-block:24px;border-top:1px solid var(--line)}
-.alpha:first-of-type{border-top:0}
-.alpha code.expr{display:block;overflow-x:auto;white-space:pre;font:13px/1.5 var(--mono);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 12px}
-.pipe{display:flex;flex-wrap:wrap;gap:8px 0;list-style:none;margin:0 0 14px;padding:0;counter-reset:none}
-.pipe li{display:flex;flex-direction:column;gap:3px;padding:7px 10px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:4px;margin-right:22px;position:relative;min-width:0}
-.pipe li:not(:last-child)::after{content:'>';position:absolute;right:-17px;top:50%;transform:translateY(-50%);font:12px var(--mono);color:var(--dim)}
-.pipe .k{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.pipe code{font:12.5px var(--mono);color:var(--fg);overflow-wrap:anywhere}
-.alpha p{color:var(--muted);max-width:68ch;font-size:14.5px}
-
-.seg{display:flex;flex-wrap:wrap;gap:0;margin-bottom:12px}
-.seg button{font:12px var(--mono);background:var(--surface-2);color:var(--muted);border:1px solid var(--line-2);padding:6px 10px;cursor:pointer;margin-right:-1px}
-.seg button:first-child{border-radius:4px 0 0 4px}
-.seg button:last-child{border-radius:0 4px 4px 0;margin-right:0}
-.seg button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent);position:relative;z-index:1}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.chip{border:1px solid var(--line-2);border-radius:4px;padding:8px 10px;font:12px var(--mono);color:var(--muted);min-width:0}
-.chip b{display:block;color:var(--fg);font-weight:500;font-size:13px}
-@media (max-width:520px){.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.big{font:500 2.2rem/1 var(--mono);letter-spacing:-.02em}
-.checks{display:flex;flex-wrap:wrap;gap:6px 18px;font:12.5px var(--mono);color:var(--muted);margin-top:10px}
-.lessons{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
-.lessons li{padding-left:16px;position:relative;color:var(--muted);font-size:14.5px;max-width:70ch}
-.lessons li::before{content:'';position:absolute;left:0;top:.72em;width:7px;height:1px;background:var(--accent)}
-.lessons b{color:var(--fg);font-weight:500}
-footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 var(--mono);color:var(--dim)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 18px}
-.tabs button{font:12.5px var(--mono);background:var(--surface);color:var(--muted);border:1px solid var(--line-2);border-radius:4px;padding:7px 11px;cursor:pointer}
-.tabs button span{color:var(--dim);margin-left:4px}
-.tabs button:hover{border-color:var(--muted);color:var(--fg)}
-.tabs button[aria-selected=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.tabs button[aria-selected=true] span{color:var(--bg)}
-.browser{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;align-items:start}
-.plist{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:6px;overflow:hidden auto;position:sticky;top:64px;max-height:calc(100vh - 90px)}
-.plist li+li{border-top:1px solid var(--line)}
-.plist button{display:block;width:100%;text-align:left;font:13px/1.35 var(--sans);color:var(--muted);background:var(--bg);border:0;padding:10px 12px;cursor:pointer}
-.plist button:hover{color:var(--fg);background:var(--surface)}
-.plist button[aria-current=true]{color:var(--fg);background:var(--surface-2);box-shadow:inset 2px 0 0 var(--accent)}
-.pdetail{min-width:0}
-.pd-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:8px}
-.pd-head h3{margin:0}
-.pd-blurb{color:var(--muted);max-width:68ch}
-.ctl textarea{font:12px/1.5 var(--mono);background:var(--surface-2);color:var(--fg);border:1px solid var(--line-2);border-radius:4px;padding:8px;width:100%;resize:vertical}
+.ctl output{color:var(--ink);font-weight:640}
+.ctl label.chk{flex-direction:row;align-items:center;gap:9px}
 .ctl label.wide{grid-column:1/-1}
-.g0{fill:var(--surface-2)}.g1{fill:var(--accent);fill-opacity:.75}.g2{fill:var(--fail)}.g3{fill:var(--pass);fill-opacity:.8}
-@media (max-width:760px){.browser{grid-template-columns:minmax(0,1fr)}.plist{position:static;max-height:220px}}
+.ctl textarea{font:14px/1.5 var(--mono);border:1px solid var(--line-2);border-radius:3px;padding:10px;width:100%;resize:vertical;color:var(--ink);background:#fff}
+input[type=range]{width:100%;height:24px;accent-color:var(--blue);margin:0;cursor:pointer}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+select{font-size:15px;background:#fff;color:var(--ink);border:1px solid var(--line-2);border-radius:3px;padding:7px 8px}
+.bs{align-self:end;justify-self:start}
+.stats{display:flex;flex-wrap:wrap;gap:6px 28px;font-size:15px;color:var(--soft);margin-top:14px}
+.stats b{color:var(--ink);font-weight:640}
+.fine{font-size:15px;line-height:1.5;color:var(--soft);margin-top:16px;max-width:80ch}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14.5px;color:var(--soft);margin:12px 0 6px}
+.legend i{display:inline-block;width:18px;height:3px;margin-right:7px;vertical-align:middle}
+.alert{margin-top:14px;padding:10px 14px;border-left:4px solid var(--line-2);font-size:16px}
+.alert.bad{border-color:var(--fail);background:var(--fail-bg);color:#8d1a27}
+.alert.good{border-color:var(--pass);background:var(--pass-bg);color:#07573b}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.tk{font:12px var(--sans);fill:var(--soft)}.tk.dim{fill:var(--dim)}.tk.fg{fill:var(--ink)}
+.grid{stroke:var(--line);stroke-width:1}.axis{stroke:var(--line-2);stroke-width:1}.spike{fill:none;stroke:#9aa5ba;stroke-width:1}
+.ln{fill:none;stroke-width:2;stroke-linejoin:round}.ln.thin{stroke-width:1.3}.ln.dash{stroke-dasharray:4 4}
+.s-acc{stroke:var(--accent)}.s-acc2{stroke:var(--accent-2)}.s-g3{stroke:var(--g3)}.s-fail{stroke:var(--fail)}.s-pass{stroke:var(--pass)}.s-muted{stroke:var(--seen)}.s-dim{stroke:#9aa5ba}
+.f-acc{fill:var(--accent)}.f-acc2{fill:var(--accent-2)}.f-g3{fill:var(--g3)}.f-fail{fill:var(--fail)}.f-pass{fill:var(--pass)}.f-muted{fill:var(--seen)}.f-dim{fill:#9aa5ba}
+.f-g1{fill:var(--g1)}.f-g2{fill:var(--g2)}.f-g4{fill:var(--g4)}.f-pink{fill:var(--pink)}
+.area-acc{fill:var(--accent);fill-opacity:.12;stroke:none}.area-pass{fill:var(--pass);fill-opacity:.14;stroke:none}
+.g0{fill:#e3e8f2}.g1{fill:var(--accent);fill-opacity:.8}.g2{fill:var(--fail)}.g3{fill:var(--pass);fill-opacity:.85}
 
-:root{--pink:#d98ab5}
-.f-pink{fill:var(--pink)}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-.scroll.tall{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:0 12px}
+/* BRAIN */
+.bars{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:36px 84px;margin-top:36px}
+.bars h3,.k3 h3{font-size:20px;letter-spacing:-.012em;line-height:1.3}
+.hbs{display:grid;gap:9px;margin-top:16px}
+.hb{display:grid;grid-template-columns:148px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:16px}
+.hb i{height:14px;background:none;display:block}.hb b{display:block;height:100%;background:var(--ink)}.hb.y b{background:var(--blue)}
+.hb em{font-style:normal;text-align:right;font-weight:640}
+.more{margin-top:36px;border-top:1.5px solid var(--ink)}
+.more>summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--blue);padding:16px 0}
+.sub{padding-top:44px;margin-top:44px;border-top:1px solid var(--rule)}
+.more>.sub:first-of-type{border-top:0;margin-top:0;padding-top:20px}
+.sub h3{font-size:28px;margin-bottom:12px}
+.sub .lede{margin-top:0;font-size:18px}
+.sub-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:start}
+.sub-head p+p{margin-top:12px}.sub-head .demo{margin-top:0}
+.k3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 64px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;margin-top:14px;font-size:16px}
+.kv dt{color:var(--soft)}
+.alpha{padding:28px 0;border-top:1px solid var(--rule)}.alpha:first-of-type{border-top:0}
+.alpha code.expr,#a-detail code.expr{display:block;overflow:auto;max-height:260px;white-space:pre;font:14px/1.55 var(--mono);background:var(--tint);padding:14px 16px;margin:0 0 14px}
+.pipe{display:flex;flex-wrap:wrap;gap:10px 0;list-style:none;margin:0 0 14px}
+.pipe li{display:flex;flex-direction:column;gap:3px;padding:8px 12px;border:1px solid var(--line-2);margin-right:26px;position:relative;min-width:0}
+.pipe li:not(:last-child)::after{content:'>';position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:var(--soft)}
+.pipe .k{font-size:13px;color:var(--soft)}.pipe code{font:14px var(--mono);overflow-wrap:anywhere}
+.alpha p{color:var(--soft);max-width:74ch}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin-top:16px}
+.chip{border-top:1px solid var(--rule);padding:10px 0;font-size:15px;color:var(--soft);min-width:0}.chip b{display:block;color:var(--ink);font-weight:640;font-size:18px}
+.big{font-size:52px;font-weight:640;font-stretch:88%;letter-spacing:-.03em;line-height:1}
+.checks{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--soft);margin-top:12px}
+.pill{display:inline-block;font-weight:640;font-size:13px;padding:1px 7px;border-radius:3px;margin-left:6px}
+.pill.ok{color:#07573b;background:var(--pass-bg)}.pill.bad{color:#8d1a27;background:var(--fail-bg)}
+.scroll{overflow-x:auto}.scroll.tall{max-height:420px;overflow:auto;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--rule)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{font-weight:600;color:var(--soft);text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.tbl td{padding:10px 16px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}.tbl td.n{white-space:nowrap}
+.tbl td.ex{font:13px var(--mono);color:var(--soft);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbl tr.sel td{background:var(--tint)}
 .thb{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
-.tbl th .thb{font-weight:500;color:var(--muted)}
-.tbl td .thb{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.tbl tr.sel td{background:var(--surface-2)}
-.tbl td.ex{font:12px var(--mono);color:var(--muted);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:baseline}
-.thb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#a-detail code.expr{display:block;overflow:auto;max-height:260px;white-space:pre;font:13px/1.5 var(--mono);color:var(--fg);background:var(--surface-2);border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 12px}
+.tbl th .thb{font-weight:600}.tbl td .thb{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lessons{list-style:none;display:grid;gap:14px;max-width:76ch}.lessons b{font-weight:640}
+
+/* About */
+.about{display:grid;grid-template-columns:minmax(0,1.33fr) minmax(0,1fr);gap:48px 84px}
+.cv{border-top:1.5px solid var(--ink);margin-top:20px}
+.cv li,.contact li{list-style:none;border-bottom:1px solid var(--rule);padding:16px 0}
+.cv li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 24px}
+.cv time{color:var(--soft);font-size:16px}
+.cv h4{margin:0;font-size:18px;font-weight:640;letter-spacing:-.01em;line-height:1.35}
+.cv p{color:var(--soft);font-size:16px;margin-top:2px}
+.contact{border-top:1.5px solid var(--ink);margin-top:20px}
+.contact li{display:flex;justify-content:space-between;gap:16px}.contact span{color:var(--soft)}.contact a{overflow-wrap:anywhere;text-align:right}
+.col h2{font-size:30px}.col+.col h2{margin-top:0}.col h2:not(:first-child){margin-top:48px}
+.foot{margin-top:112px;padding:32px var(--pad) 48px;border-top:1px solid var(--rule)}
+.foot p{color:var(--soft);font-size:15px;max-width:80ch}
+
+@media (max-width:860px){
+  .sheet{background:none}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .l{padding-right:var(--pad)}
+  .r{background:var(--tint);border-top:2px solid var(--blue);padding-left:var(--pad)}
+  .hero .l{padding-top:36px;padding-bottom:28px}
+  .hero .r{background:none;border-top:0;padding-top:4px;padding-bottom:20px}.hero .r p{color:var(--soft)}
+  .read .l{padding-top:20px;padding-bottom:20px;min-height:0}.read .r{padding-top:20px;padding-bottom:28px;min-height:190px}
+  .pt span{display:none}
+  .open .l{padding-top:60px;padding-bottom:24px}.open .r{display:none}
+  .job{border-top:0}.job .l{padding-bottom:22px}.job .r{padding-top:18px;padding-bottom:26px}
+  .plain{padding-top:72px}
+  .browser{grid-template-columns:minmax(0,1fr);gap:28px}.plist{position:static;max-height:230px}
+  .bars,.about,.sub-head{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr)}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cv li{grid-template-columns:minmax(0,1fr)}
+  .head nav{gap:0 17px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.acts,.tabs,.seg,.browser,.head nav{display:none}}
 </style>
 </head>
 <body>
-
-<div class="wrap">
-<header class="top">
-  <a class="brand" href="#top">raj<span>/quant</span></a>
-  <nav aria-label="Sections">
-    <a href="#featured">featured</a>
-    <a href="#projects">demos</a>
-    <a href="#brain">brain alphas</a>
-    <a href="#about">about</a>
-    <a href="#contact">contact</a>
+<a class="skip" href="#top">Skip to content</a>
+<header class="head">
+  <a class="brand" href="#top">Raj Jadhav</a>
+  <nav aria-label="Main">
+    <a href="#featured">Work</a>
+    <a href="#projects">Demos</a>
+    <a href="#brain">BRAIN</a>
+    <a href="#about">About</a>
+    <a href="https://quanter-site.vercel.app">Quanter</a>
   </nav>
 </header>
 
 <main id="top">
-<section class="hero">
-  <p class="eyebrow">Rajvardhan Jadhav / MS Quantitative Finance and Risk Management / Temple University / May 2027</p>
-  <h1>I test market ideas on real data and report what holds up.</h1>
-  <p class="lede">I'm Raj, a master's student in quantitative finance at Temple, looking for quant research, risk, investment and financial analyst roles from May 2027. The chart below is one result: 30 years of data, realistic costs, and a machine learning strategy that did not beat equal weight.</p>
-  <div class="hero-links">
-    <a class="btn" href="#featured">See the work</a>
-    <a class="btn ghost" href="mailto:rajvardhanjadhav124@gmail.com">Email</a>
-    <a class="btn ghost" href="https://www.linkedin.com/in/rajvardhan-jadhav-03b201228" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn ghost" href="https://github.com/rxj0102" target="_blank" rel="noopener">GitHub</a>
+<div class="sheet">
+  <div class="split hero">
+    <div class="l">
+      <h1>I test market ideas and report what holds up.</h1>
+      <p>I'm a master's student in quantitative finance at Temple University, looking for quant research, risk and investment roles from May 2027.</p>
+      <div class="acts">
+        <a class="btn main" href="mailto:rajvardhanjadhav124@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/rajvardhan-jadhav-03b201228">LinkedIn</a>
+        <a class="btn" href="https://github.com/rxj0102">GitHub</a>
+      </div>
+    </div>
+    <div class="r">
+      <p>Here are 21 of my tests, placed by the strength of the evidence. Left of the line, the result could easily be luck. Pick any one to see what I found.</p>
+    </div>
   </div>
-  <figure class="strip">
-    <svg id="hero-svg" class="chart" role="img" aria-label="Growth of 1 in excess of Treasury bills after costs, 1996 to 2026: equal weight ends at 8.8, machine learning at 6.3"></svg>
-    <figcaption>Growth of 1 in excess of Treasury bills, after costs, 13 assets, log scale. Grey is equal weight, blue is machine learning. Real backtest results from <a href="https://quanter-site.vercel.app/research/ml-views-multi-asset" target="_blank" rel="noopener">Alpha-Engine</a>.</figcaption>
-  </figure>
-</section>
+  <div id="map" role="group" aria-label="21 tests placed by the size of their t-statistic"></div>
+  <div class="split read" id="read" aria-live="polite">
+    <div class="l"><h2></h2><p>Past the line is not the same as profitable. 10 of 21 got there, and several still fail once you count costs, timing or the number of tries.</p></div>
+    <div class="r"><div class="t"></div><p></p></div>
+  </div>
 
-<section id="featured" class="sec">
-  <p class="eyebrow">/featured</p>
-  <h2>Start here</h2>
-  <h3 class="feat">Case studies</h3>
-  <p class="lede" style="margin-bottom:0">Full write-ups: why I chose the question, the data, the problems I ran into, the result and what I would test next.</p>
-  <div class="also">
-    <article>
-      <h3>A machine learning strategy that lost to equal weight</h3>
-      <p>13 assets, 30 years out of sample, realistic costs. The model ranked assets better than chance, but trading costs used up the gain and the skill faded after 2010.</p>
-      <p class="go"><a href="https://quanter-site.vercel.app/research/ml-views-multi-asset" target="_blank" rel="noopener">Read the case study</a> &middot; <a href="https://github.com/rxj0102/Alpha-Engine" target="_blank" rel="noopener">Code</a></p>
-    </article>
-    <article>
-      <h3>Does VIX overstate the volatility that follows?</h3>
-      <p>Yes, in 84% of months since 1995, by 4.1 points on average. Selling that gap pays, until a crash takes a large part of it back.</p>
-      <p class="go"><a href="https://quanter-site.vercel.app/research/vix-premium-and-spy-surface" target="_blank" rel="noopener">Read the case study</a> &middot; <a href="https://github.com/rxj0102/options-vol-surface" target="_blank" rel="noopener">Code</a></p>
-    </article>
-    <article>
-      <h3>Can an AI agent be trusted to find a signal?</h3>
-      <p>alphaledger logs every test an agent runs and adjusts for luck. In simulated markets with a real edge, 100 random tries were confirmed half the time, against 95% for 6 ideas written down first.</p>
-      <p class="go"><a href="https://quanter-site.vercel.app/research/ai-agents-and-luck" target="_blank" rel="noopener">Read the case study</a> &middot; <a href="https://github.com/rxj0102/alphaledger" target="_blank" rel="noopener">Code</a></p>
-    </article>
+  <section id="featured" aria-labelledby="work-h">
+  <div class="split open">
+    <div class="l">
+      <h2 class="h2" id="work-h">Selected work</h2>
+      <p>Every figure comes from code or a model you can open and run.</p>
+      <div class="seg" id="roles" role="group" aria-label="Show work for">
+        <button type="button" data-r="all" aria-pressed="true">Everything</button>
+        <button type="button" data-r="q" aria-pressed="false">Quant research</button>
+        <button type="button" data-r="r" aria-pressed="false">Risk</button>
+        <button type="button" data-r="f" aria-pressed="false">Finance and investing</button>
+        <button type="button" data-r="e" aria-pressed="false">Engineering</button>
+      </div>
+    </div>
+    <div class="r"><p>What I found</p></div>
   </div>
-  <h3 class="feat">More risk and quant research, on real data</h3>
-  <div class="also four">
-    <article>
-      <h3>Which VaR models survive an honest backtest?</h3>
-      <p>Ten models, re-estimated on past data only and scored on 6,474 days from 2001 to 2026. One, GJR-GARCH-t, passes the three standard coverage tests. None passes the stricter Dynamic Quantile test.</p>
-      <p class="go"><a href="https://quanter-site.vercel.app/research/var-models-backtest" target="_blank" rel="noopener">Case study</a> &middot; <a href="var-models-one-pager.pdf" target="_blank" rel="noopener">One-page PDF</a> &middot; <a href="https://github.com/rxj0102/Portfolio-VaR" target="_blank" rel="noopener">Portfolio-VaR</a></p>
-    </article>
-    <article>
-      <h3>Do banks' trading VaR models hold up?</h3>
-      <p>106 bank-years of backtests read from 10-K filings. On average the models are too cautious, but 99% models were exceeded 2.5 times as often as they should be in 2007, 2008 and 2020.</p>
-      <p class="go"><a href="https://github.com/rxj0102/var-confidence-audit" target="_blank" rel="noopener">var-confidence-audit</a></p>
-    </article>
-    <article>
-      <h3>Is the option-implied pricing kernel behavioral?</h3>
-      <p>Four hypotheses written down before any estimation and tested on 815 option-implied densities. None is supported, and the write-up shows what broke along the way.</p>
-      <p class="go"><a href="https://github.com/rxj0102/behavioral-pricing-kernel" target="_blank" rel="noopener">behavioral-pricing-kernel</a></p>
-    </article>
-    <article>
-      <h3>Are Kalshi CPI ladders mispriced?</h3>
-      <p>65 settled CPI events, with the tests and a stop rule fixed in advance. Near the release there was almost no arbitrage after fees. The study stopped at its own rule, with 27 usable events against a minimum of 30.</p>
-      <p class="go"><a href="kalshi-cpi-one-pager.pdf" target="_blank" rel="noopener">One-page summary (PDF)</a> &middot; <a href="https://github.com/rxj0102/prediction-market-pricing-gap" target="_blank" rel="noopener">prediction-market-pricing-gap</a></p>
-    </article>
-  </div>
-  <h3 class="feat">For finance and investment roles</h3>
-  <div class="also">
-    <article>
-      <h3>What is Five Below worth?</h3>
-      <p>An Excel model built from the 10-Ks: three linked statements, a DCF, comparable companies, a credit view and a one-page memo. One-time tariff refunds are taken out of the company and its peers.</p>
-      <p class="go"><a href="https://github.com/rxj0102/corporate-fpa-toolkit" target="_blank" rel="noopener">corporate-fpa-toolkit</a></p>
-    </article>
-    <article>
-      <h3>Would this buyout survive a bad case?</h3>
-      <p>An LBO in Excel with a debt schedule and cash sweep, checked against a Python version. The target is synthetic. In the stress case the debt is still serviced, but most of the equity is lost.</p>
-      <p class="go"><a href="https://github.com/rxj0102/buyout-underwriting-toolkit" target="_blank" rel="noopener">buyout-underwriting-toolkit</a></p>
-    </article>
-    <article>
-      <h3>How risky is the mezzanine tranche?</h3>
-      <p>A synthetic loan pool with a tranche waterfall and a loss simulation. Letting loans pay down over time cuts the expected loss from about 45% to 12%.</p>
-      <p class="go"><a href="https://github.com/rxj0102/structured-credit-cashflow-model" target="_blank" rel="noopener">structured-credit-cashflow-model</a></p>
-    </article>
-  </div>
-</section>
+  <article class="split job" data-role="q">
+    <div class="l"><h3>A machine learning strategy that lost to equal weight</h3><p>13 assets, 30 years of unseen data and realistic costs. The model ranked assets better than chance, but trading costs used up the gain and the skill faded after 2010.</p><div class="links"><a href="https://quanter-site.vercel.app/research/ml-views-multi-asset">Case study</a><a href="https://github.com/rxj0102/Alpha-Engine">Code</a></div></div>
+    <div class="r"><div class="fig">0.56 <small>against</small> 0.60</div><p>Sharpe ratio of the model, against splitting the money equally.</p></div>
+  </article>
+  <article class="split job" data-role="r">
+    <div class="l"><h3>Which VaR models survive an honest backtest?</h3><p>Ten standard risk models, refitted on past data only and scored on 6,474 days from 2001 to 2026. The usual shortcut, fitting and testing on the same history, passes three of them.</p><div class="links"><a href="https://quanter-site.vercel.app/research/var-models-backtest">Case study</a><a href="var-models-one-pager.pdf">One-page PDF</a><a href="https://github.com/rxj0102/Portfolio-VaR">Code</a></div></div>
+    <div class="r"><div class="fig">1 <small>of</small> 10</div><p>GJR-GARCH-t passes the three standard tests. None passes a stricter one.</p></div>
+  </article>
+  <article class="split job" data-role="q e">
+    <div class="l"><h3>Can you trust a signal an AI agent found?</h3><p>I built a gateway that logs every test an agent runs and adjusts for luck, then ran it on simulated markets where I knew the answer.</p><div class="links"><a href="https://quanter-site.vercel.app/research/ai-agents-and-luck">Case study</a><a href="https://github.com/rxj0102/alphaledger">Code</a></div></div>
+    <div class="r"><div class="fig">95% <small>against</small> 50%</div><p>Real signals confirmed after 6 planned ideas, against 100 random ones.</p></div>
+  </article>
+  <article class="split job" data-role="f">
+    <div class="l"><h3>What is Five Below worth?</h3><p>An Excel model built from the 10-Ks: three linked statements, a DCF, five comparable companies and a credit view. One-time tariff refunds are taken out of the company and its peers.</p><div class="links"><a href="https://github.com/rxj0102/corporate-fpa-toolkit/blob/main/five_below/MEMO.md">One-page memo</a><a href="https://github.com/rxj0102/corporate-fpa-toolkit">Model and code</a></div></div>
+    <div class="r"><div class="fig">$205 <small>against</small> $183</div><p>Base-case value a share, against the price on December 21, 2026. The downside case is $132.</p></div>
+  </article>
+  <article class="split job" data-role="r">
+    <div class="l"><h3>Do banks' trading VaR models hold up?</h3><p>106 bank-years of backtests read from the 10-K filings of five large US banks. On average the models are too cautious. In a crisis they are too thin.</p><div class="links"><a href="https://github.com/rxj0102/var-confidence-audit">Results and code</a></div></div>
+    <div class="r"><div class="fig">2.5x</div><p>How often 99% models were exceeded in 2007, 2008 and 2020, compared with how often they should be.</p></div>
+  </article>
+  <article class="split job" data-role="e">
+    <div class="l"><h3>How fast can a trading engine react?</h3><p>A C++20 engine that takes in market data and sends orders, with an order book, risk checks and failure drills. It has only been connected to a simulated exchange.</p><div class="links"><a href="https://github.com/rxj0102/hft/blob/main/docs/CASE_STUDY.md">Five-minute case study</a><a href="https://github.com/rxj0102/hft">Code</a></div></div>
+    <div class="r"><div class="fig">115 to 127 ns</div><p>Median time from data in to order ready, measured on a shared virtual machine with warm caches.</p></div>
+  </article>
+  <article class="split job" data-role="q r" hidden>
+    <div class="l"><h3>Does VIX overstate the volatility that follows?</h3><p>Usually, by 4.1 points on average. Selling that gap pays until a crash takes a large part of it back.</p><div class="links"><a href="https://quanter-site.vercel.app/research/vix-premium-and-spy-surface">Case study</a><a href="https://github.com/rxj0102/options-vol-surface">Code</a></div></div>
+    <div class="r"><div class="fig">84%</div><p>Share of months since 1995 when VIX was above the volatility that followed.</p></div>
+  </article>
+  <article class="split job" data-role="q" hidden>
+    <div class="l"><h3>Can you trade a stock joining the S&P 400?</h3><p>658 index changes from 2012 to 2026. Index funds must buy the new stock, so the price moves, but it moves before anyone can act on the public news.</p><div class="links"><a href="https://github.com/rxj0102/index-drift-alpha">Results and code</a></div></div>
+    <div class="r"><div class="fig">6.6%</div><p>Average jump by the next open since 2020. After that open there is nothing left to trade.</p></div>
+  </article>
+  <article class="split job" data-role="q" hidden>
+    <div class="l"><h3>How much does today's index list flatter a backtest?</h3><p>The most common shortcut is to take today's S&P 500 members and run them back ten years. I ran the same factors on both lists.</p><div class="links"><a href="https://github.com/rxj0102/factor-research">Results and code</a></div></div>
+    <div class="r"><div class="fig">12.5% <small>to</small> 5.7%</div><p>Yearly size premium with today's members, then with the members at the time.</p></div>
+  </article>
+  <article class="split job" data-role="f r" hidden>
+    <div class="l"><h3>How risky is the mezzanine tranche?</h3><p>A simulated loan pool with a payment waterfall. Two parts of my own model disagreed, and the cause was that one of them never let the loans pay down.</p><div class="links"><a href="https://github.com/rxj0102/structured-credit-cashflow-model">Results and code</a></div></div>
+    <div class="r"><div class="fig">45% <small>to</small> 12%</div><p>Expected loss when the pool never pays down, then when it does. The loans are synthetic.</p></div>
+  </article>
+  <article class="split job" data-role="q" hidden>
+    <div class="l"><h3>Do hedge funds hide their best ideas?</h3><p>Funds can ask the SEC to keep a position secret for up to a year. I compared the hidden positions with the ones shown, over 606 fund-quarters.</p><div class="links"><a href="https://github.com/rxj0102/13f-timestamp-alpha">Results and code</a></div></div>
+    <div class="r"><div class="fig">7.5% <small>against</small> 7.0%</div><p>Two-quarter return on hidden and shown positions. The gap is noise.</p></div>
+  </article>
+  <article class="split job" data-role="f" hidden>
+    <div class="l"><h3>Would this buyout survive a bad case?</h3><p>An LBO in Excel with a debt schedule and cash sweep, checked against a separate Python version. The target company is synthetic.</p><div class="links"><a href="https://github.com/rxj0102/buyout-underwriting-toolkit">Model and code</a></div></div>
+    <div class="r"><div class="fig">4.62x <small>to</small> 0.17x</div><p>Money back for each dollar invested, from the base case to the stress case. The debt is still serviced.</p></div>
+  </article>
+  <article class="split job" data-role="e" hidden>
+    <div class="l"><h3>Can I rebuild a real Nasdaq trading day?</h3><p>An order book engine in C++20, replayed on every message from December 30, 2019, and compared with a separate Python version.</p><div class="links"><a href="https://github.com/rxj0102/limit-order-book-matching-engine">Results and code</a></div></div>
+    <div class="r"><div class="fig">268.7 <small>million</small></div><p>Messages read without an error. Best prices matched on every change for five large stocks and funds.</p></div>
+  </article>
+  <article class="split job" data-role="q" hidden>
+    <div class="l"><h3>Is the option-implied pricing kernel behavioral?</h3><p>Four hypotheses written down before any estimation, then tested on 815 option-implied distributions from 2007 to 2026.</p><div class="links"><a href="https://github.com/rxj0102/behavioral-pricing-kernel">Results and code</a></div></div>
+    <div class="r"><div class="fig">0 <small>of</small> 4</div><p>Hypotheses the data supported.</p></div>
+  </article>
+  <article class="split job" data-role="q" hidden>
+    <div class="l"><h3>Are Kalshi inflation markets mispriced?</h3><p>The tests and a stopping rule were fixed in advance. Close to the release there was almost no arbitrage left after fees.</p><div class="links"><a href="kalshi-cpi-one-pager.pdf">One-page PDF</a><a href="https://github.com/rxj0102/prediction-market-pricing-gap">Code</a></div></div>
+    <div class="r"><div class="fig">27 <small>of</small> 30</div><p>Usable events, short of the minimum I had set, so the study stopped at its own rule.</p></div>
+  </article>
+  <div class="all" id="all"><button class="btn" type="button">Show all 15 projects</button></div>
+  </section>
+</div>
 
-<section id="projects" class="sec">
-  <p class="eyebrow">/projects</p>
-  <h2>Try the methods</h2>
-  <p class="lede">Move the controls to see how a method behaves. Every demo runs on synthetic data generated in your browser, so these are teaching tools and not results. The first tab has eight to start with; the others cover the rest of my repos.</p>
+<section id="projects" class="plain edge">
+  <h2 class="h2">Try the methods</h2>
+  <p class="lede">Move the controls to see how each method behaves. The demos run on made-up data generated in your browser, so they teach the idea and are not results.</p>
   <div class="tabs" id="cat-tabs" role="tablist" aria-label="Project categories"></div>
   <div class="browser">
     <ul class="plist" id="plist" aria-label="Projects in this category"></ul>
@@ -323,40 +356,36 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
   </div>
 </section>
 
-<section id="brain" class="sec">
-  <p class="eyebrow">/worldquant-brain</p>
-  <h2>WorldQuant BRAIN alphas</h2>
-  <p class="lede">BRAIN scores an alpha, a formula that gives every stock a weight each day. I have submitted <strong style="color:var(--fg)">874 alphas</strong> as of December 31, 2026, and all of them are active. Each one had to pass the checks below, on past data, before the platform accepted it.</p>
-  <div class="spec">
-    <div>
-      <h3>Grade the platform gave them</h3>
-      <div class="hbs">
+<section id="brain" class="plain">
+  <h2 class="h2">874 alphas on WorldQuant BRAIN</h2>
+  <p class="lede">An alpha is a formula that gives every stock a weight each day. All 874 are active as of December 31, 2026, and each had to pass the platform's checks on past data. A count is not a track record: with this many formulas, some look good by luck. That problem is why I built <a href="https://github.com/rxj0102/alphaledger">alphaledger</a>.</p>
+  <div class="bars">
+    <div><h3>Data they draw on</h3><div class="hbs">
+        <div class="hb y"><span>Price and volume</span><i><b style="width:96.2%"></b></i><em>841</em></div>
+        <div class="hb y"><span>Fundamental</span><i><b style="width:71.9%"></b></i><em>628</em></div>
+        <div class="hb y"><span>News</span><i><b style="width:69.6%"></b></i><em>608</em></div>
+        <div class="hb y"><span>Analyst estimates</span><i><b style="width:62.0%"></b></i><em>542</em></div>
+        <div class="hb y"><span>Options</span><i><b style="width:48.3%"></b></i><em>422</em></div>
+        <div class="hb y"><span>Social media</span><i><b style="width:18.9%"></b></i><em>165</em></div>
+        <div class="hb y"><span>Model</span><i><b style="width:3.9%"></b></i><em>34</em></div>
+      </div><p class="fine">Most alphas combine several kinds of data, so this adds up to more than 874.</p></div>
+    <div><h3>Grade the platform gave them</h3><div class="hbs">
         <div class="hb"><span>Spectacular</span><i><b style="width:1.4%"></b></i><em>12</em></div>
         <div class="hb"><span>Excellent</span><i><b style="width:9.5%"></b></i><em>83</em></div>
         <div class="hb"><span>Good</span><i><b style="width:31.7%"></b></i><em>277</em></div>
         <div class="hb"><span>Average</span><i><b style="width:55.8%"></b></i><em>488</em></div>
         <div class="hb"><span>Inferior</span><i><b style="width:1.6%"></b></i><em>14</em></div>
-      </div>
-    </div>
-    <div>
-      <h3>Data they draw on</h3>
-      <div class="hbs">
-        <div class="hb"><span>Price and volume</span><i><b style="width:96.2%"></b></i><em>841</em></div>
-        <div class="hb"><span>Fundamental</span><i><b style="width:71.9%"></b></i><em>628</em></div>
-        <div class="hb"><span>News</span><i><b style="width:69.6%"></b></i><em>608</em></div>
-        <div class="hb"><span>Analyst estimates</span><i><b style="width:62.0%"></b></i><em>542</em></div>
-        <div class="hb"><span>Options</span><i><b style="width:48.3%"></b></i><em>422</em></div>
-        <div class="hb"><span>Social media</span><i><b style="width:18.9%"></b></i><em>165</em></div>
-        <div class="hb"><span>Model</span><i><b style="width:3.9%"></b></i><em>34</em></div>
-      </div>
-    </div>
+      </div></div>
   </div>
-  <p class="fine" style="margin-bottom:32px">Most alphas combine several kinds of data, so the second list adds up to more than 874. A count is not a track record: with this many formulas, some look good on past data by luck. That problem is why I built <a href="https://github.com/rxj0102/alphaledger" target="_blank" rel="noopener">alphaledger</a>.</p>
-
-  <div class="spec">
-    <div>
-      <h3>Usual settings</h3>
-      <dl class="kv">
+  <details class="more" id="brain-more">
+  <summary>See the formulas, the settings and three ideas that failed</summary>
+  <div class="sub">
+    <h3>Three alphas, read step by step</h3>
+    <p class="lede">Each formula is a chain of steps. Read it left to right.</p>
+    <div id="submitted"></div>
+  </div>
+  <div class="sub k3">
+    <div><h3>Usual settings</h3><dl class="kv">
         <dt>instrument</dt><dd>Equity, USA</dd>
         <dt>delay</dt><dd>1 day, for 872 of 874</dd>
         <dt>neutralization</dt><dd>Subindustry, for 707 of 874</dd>
@@ -364,29 +393,16 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
         <dt>truncation</dt><dd>0.08</dd>
         <dt>pasteurization</dt><dd>On</dd>
         <dt>universe</dt><dd>TOP3000, for 802 of 874</dd>
-      </dl>
-    </div>
-    <div>
-      <h3>Every alpha must clear</h3>
-      <dl class="kv">
+      </dl></div>
+    <div><h3>Every alpha must clear</h3><dl class="kv">
         <dt>Sharpe</dt><dd>at least 1.25</dd>
         <dt>Fitness</dt><dd>at least 1.0</dd>
         <dt>turnover</dt><dd>between 1% and 70%</dd>
         <dt>sub-universe Sharpe</dt><dd>above a signal-dependent cutoff</dd>
         <dt>weights</dt><dd>well distributed across instruments</dd>
         <dt>self-correlation</dt><dd>below 0.70 against my submitted alphas</dd>
-      </dl>
-    </div>
+      </dl></div>
   </div>
-
-  <div class="sub">
-    <h3>Three alphas, read step by step</h3>
-    <p class="lede" style="margin-bottom:8px">Each expression is a pipeline. Read the chips left to right.</p>
-    <div id="submitted"></div>
-  </div>
-
-  <details class="more" id="brain-more">
-  <summary>See the details: 46 sample alphas, three ideas that failed, and two interactive charts</summary>
   <div class="sub">
     <h3>A sample of 46, in detail</h3>
     <p class="lede" style="margin-bottom:12px">A sample from my earlier work, grouped by the kind of data each alpha uses. Pick a family, sort the table, and select a row to read the full expression and see what it is built from. Figures are the values the platform reported. Families are assigned from the data fields an expression uses, and Blend means fundamental fields combined with price or volume.</p>
@@ -401,8 +417,8 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <div class="sub-head">
       <div>
         <h3>Three ideas that did not pass</h3>
-        <p style="color:var(--muted)">The best version I logged of each. Two of the three have a strong Sharpe ratio and still fail, and the table shows why.</p>
-        <p style="color:var(--muted)">Fitness grows with the square root of returns per unit of turnover. Moving from 0.55 to 1.0 at the same Sharpe needs about 3.3 times the return per unit of turnover. That gap is why these stayed out.</p>
+        <p class="soft">The best version I logged of each. Two of the three have a strong Sharpe ratio and still fail, and the table shows why.</p>
+        <p class="soft">Fitness grows with the square root of returns per unit of turnover. Moving from 0.55 to 1.0 at the same Sharpe needs about 3.3 times the return per unit of turnover. That gap is why these stayed out.</p>
       </div>
       <div class="demo">
         <svg id="s-svg" class="chart" role="img" aria-label="Sharpe and Fitness against the pass thresholds"></svg>
@@ -416,8 +432,8 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <div class="sub-head">
       <div>
         <h3>Why fitness is hard to move</h3>
-        <p style="color:var(--muted)">Fitness equals Sharpe times the square root of absolute returns divided by turnover, with turnover floored at 12.5%. The shaded region is every returns and turnover pair that clears 1.0 at the chosen Sharpe, inside the 1% to 70% turnover window.</p>
-        <p style="color:var(--muted)">Two levers only: earn more per trade, or trade less. Below 12.5% turnover the floor stops further reward.</p>
+        <p class="soft">Fitness equals Sharpe times the square root of absolute returns divided by turnover, with turnover floored at 12.5%. The shaded region is every returns and turnover pair that clears 1.0 at the chosen Sharpe, inside the 1% to 70% turnover window.</p>
+        <p class="soft">Two levers only: earn more per trade, or trade less. Below 12.5% turnover the floor stops further reward.</p>
         <p class="try">Defaults reproduce Sharpe 1.33 and Fitness 0.55 from the volume-price family. Returns and turnover here are illustrative.</p>
       </div>
       <div class="demo">
@@ -426,7 +442,7 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
           <label><span>annual returns <output id="f-r-o"></output></span><input id="f-r" type="range" min="1" max="30" step="0.1" value="5.1"></label>
           <label><span>turnover <output id="f-t-o"></output></span><input id="f-t" type="range" min="1" max="100" step="1" value="30"></label>
         </div>
-        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="big" id="f-big"></span><span class="mono" style="font-size:12px;color:var(--muted)">fitness</span></div>
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="big" id="f-big"></span><span class="soft">fitness</span></div>
         <div class="checks" id="f-checks"></div>
         <svg id="f-svg" class="chart" style="margin-top:12px" role="img" aria-label="Region of returns and turnover where fitness is at least one"></svg>
       </div>
@@ -437,8 +453,8 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
     <div class="sub-head">
       <div>
         <h3>Why peer-group transforms work</h3>
-        <p style="color:var(--muted)">A raw signal often carries a subindustry bet. Here the four groups have different average signal levels, as real fundamentals do. Switch the operator and watch the net exposure of each group.</p>
-        <p style="color:var(--muted)">group_rank and group_zscore compare each stock with its own subindustry peers, so the book keeps stock selection and drops the sector bet. This matches what I found: peer-group comparisons generally beat market-wide normalization.</p>
+        <p class="soft">A raw signal often carries a subindustry bet. Here the four groups have different average signal levels, as real fundamentals do. Switch the operator and watch the net exposure of each group.</p>
+        <p class="soft">group_rank and group_zscore compare each stock with its own subindustry peers, so the book keeps stock selection and drops the sector bet. This matches what I found: peer-group comparisons generally beat market-wide normalization.</p>
       </div>
       <div class="demo">
         <div class="seg" id="p-seg" role="group" aria-label="Operator">
@@ -469,49 +485,43 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
   </details>
 </section>
 
-<section id="about" class="sec">
-  <p class="eyebrow">/about</p>
-  <h2>Background and tools</h2>
-  <div class="spec">
-    <div>
-      <h3>Education</h3>
-      <dl class="kv">
-        <dt>2027</dt><dd>MS Quantitative Finance and Risk Management, Fox School of Business, Temple University</dd>
-        <dt>prior</dt><dd>B.Tech Computer Science, NIT Warangal</dd>
-      </dl>
+<section id="about" class="plain">
+  <div class="about">
+    <div class="col">
+      <h2>Experience</h2>
+      <ul class="cv">
+        <li><time>May to Jul 2026</time><div><h4>Financial analysis extern, Attronica (through Extern)</h4><p>Worked from audited financials to a DCF, checked against comparable companies, and a recommendation.</p></div></li>
+        <li><time>Mar to Jun 2025</time><div><h4>Junior consultant, Principio Holding</h4><p>Financial analysis and reporting on European subsidiaries.</p></div></li>
+        <li><time>Dec 2024 to Apr 2025</time><div><h4>Startup advisor, Varidus</h4><p>Financial modeling and forecasts in a five-person team.</p></div></li>
+        <li><time>Jun to Jul 2024</time><div><h4>Data science intern, Hinduja Global Solutions</h4><p>Cleaned and analyzed large datasets.</p></div></li>
+        <li><time>Jun to Jul 2023</time><div><h4>Engineering intern, Hinduja Global Solutions</h4><p>Maintained data pipelines and their documentation.</p></div></li>
+      </ul>
+      <h2>Education</h2>
+      <ul class="cv">
+        <li><time>2025 to May 2027</time><div><h4>MS Quantitative Finance and Risk Management</h4><p>Fox School of Business, Temple University</p></div></li>
+        <li><time>2021 to 2025</time><div><h4>B.Tech Computer Science</h4><p>NIT Warangal</p></div></li>
+      </ul>
     </div>
-    <div>
-      <h3>Looking for</h3>
-      <dl class="kv">
-        <dt>roles</dt><dd>Risk, quant analytics, investment and financial analyst, quant research</dd>
-        <dt>start</dt><dd>After graduation, May 2027</dd>
-      </dl>
+    <div class="col" id="contact">
+      <h2>Get in touch</h2>
+      <ul class="contact">
+        <li><span>Email</span><a href="mailto:rajvardhanjadhav124@gmail.com">rajvardhanjadhav124@gmail.com</a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/rajvardhan-jadhav-03b201228">rajvardhan-jadhav</a></li>
+        <li><span>GitHub</span><a href="https://github.com/rxj0102">rxj0102</a></li>
+        <li><span>Research site</span><a href="https://quanter-site.vercel.app">Quanter</a></li>
+      </ul>
+      <h2>Tools</h2>
+      <ul class="cv">
+        <li><time>Languages</time><div>Python, R, SQL, C++, MATLAB</div></li>
+        <li><time>Libraries</time><div>pandas, scikit-learn, XGBoost, arch, cvxpy, Streamlit</div></li>
+        <li><time>Data</time><div>WRDS, Bloomberg Terminal, WorldQuant BRAIN</div></li>
+      </ul>
     </div>
-    <div>
-      <h3>Tools</h3>
-      <dl class="kv">
-        <dt>languages</dt><dd>Python, R, SQL, C++, MATLAB</dd>
-        <dt>stack</dt><dd>pandas, scikit-learn, XGBoost, arch, cvxpy, Streamlit, Jupyter</dd>
-        <dt>data</dt><dd>WRDS, Bloomberg Terminal, WorldQuant BRAIN</dd>
-      </dl>
-    </div>
-  </div>
-</section>
-
-<section id="contact" class="sec">
-  <p class="eyebrow">/contact</p>
-  <h2>Get in touch</h2>
-  <p class="lede">Email is the fastest way to reach me. Code for everything above is on GitHub.</p>
-  <div class="hero-links" style="margin-bottom:0">
-    <a class="btn" href="mailto:rajvardhanjadhav124@gmail.com">rajvardhanjadhav124@gmail.com</a>
-    <a class="btn ghost" href="https://www.linkedin.com/in/rajvardhan-jadhav-03b201228" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn ghost" href="https://github.com/rxj0102" target="_blank" rel="noopener">github.com/rxj0102</a>
   </div>
 </section>
 </main>
 
-<footer>Demos run on synthetic data generated in your browser and illustrate methods. The chart at the top is a real backtest. None of this is investment advice. BRAIN figures are the latest values I recorded from the platform.</footer>
-</div>
+<footer class="foot"><p>The findings at the top come from the linked projects. The demos use made-up data and only illustrate methods. BRAIN figures are the latest values I recorded from the platform. None of this is investment advice.</p></footer>
 
 <script>
 (function(){
@@ -1434,21 +1444,6 @@ const PROJECTS=[
 const BRANCH={}; // every repo links to its default branch; the old working branches are merged into main
 
 /* quarterly values from Alpha-Engine results/daily_returns.csv, in excess of the bill rate */
-var HERO={"ew":[1,1.052,1.015,1.13,1.22,1.172,1.264,1.268,1.185,1.305,1.348,1.432,1.416,1.596,1.694,1.675,1.673,1.539,1.386,1.457,1.258,1.37,1.408,1.302,1.166,1.246,1.236,1.397,1.445,1.602,1.66,1.679,1.711,1.816,1.821,1.867,1.961,1.962,2.04,1.986,2.01,2.09,2.105,2.194,2.25,2.244,2.099,2.133,1.922,1.558,1.449,1.693,1.92,1.998,2.093,1.948,2.145,2.322,2.467,2.449,2.197,2.417,2.64,2.545,2.691,2.698,2.89,2.915,3.103,3.296,3.389,3.534,3.466,3.448,3.493,3.539,3.252,3.333,3.348,3.533,3.707,3.801,3.941,4.038,4.263,4.51,4.482,4.643,4.796,4.091,4.596,4.699,4.659,4.989,3.866,4.834,4.989,5.735,6.158,6.705,6.69,7.008,6.974,6.154,5.738,6.118,6.304,6.478,6.329,6.726,7.117,7.062,7.209,7.059,6.889,7.207,7.554,7.643,8.081,8.649,8.759],"ml":[1,1.017,0.986,1.077,1.167,1.187,1.305,1.31,1.221,1.365,1.344,1.387,1.368,1.558,1.621,1.647,1.559,1.504,1.384,1.439,1.266,1.384,1.441,1.37,1.227,1.27,1.262,1.448,1.498,1.645,1.702,1.705,1.662,1.809,1.843,1.89,1.885,1.917,1.997,1.928,1.98,2.016,2.02,2.075,2.146,2.164,1.931,2.005,1.905,1.671,1.584,1.835,2.035,2.071,2.156,2.001,2.192,2.327,2.442,2.449,2.196,2.371,2.528,2.528,2.642,2.629,2.861,2.855,3.025,3.238,3.233,3.352,3.348,3.528,3.494,3.482,3.308,3.382,3.376,3.443,3.632,3.738,3.873,3.98,4.12,4.389,4.343,4.319,4.306,3.904,4.131,4.236,4.199,4.525,3.803,4.501,4.814,5.4,5.588,5.99,5.981,6.234,6.04,5.427,4.938,5.26,5.219,5.402,5.229,5.563,5.928,5.863,6.178,6.073,5.86,5.944,6.127,6.068,6.076,6.453,6.296]};
-function drawHero(){
-  var svg=$('#hero-svg'),W=wid(svg),H=220,ml=30,mr=W<560?8:130,N=HERO.ew.length,h='';
-  var x=sc(0,N-1,ml,W-mr),y=sc(Math.log(0.8),Math.log(10),190,10);
-  [1,2,4,8].forEach(function(v){h+=ln(ml,y(Math.log(v)),W-mr,y(Math.log(v)),'grid')+tx(ml-8,y(Math.log(v))+3.5,String(v),'end')});
-  [2000,2005,2010,2015,2020,2025].forEach(function(v){h+=tx(x((v-1996.75)*4),208,String(v),'middle')});
-  [['ew','Equal weight','s-muted'],['ml','Machine learning','s-acc']].forEach(function(k){
-    var p=HERO[k[0]].map(function(v,i){return[x(i),y(Math.log(v))]});
-    h+=pth(p,'ln '+k[2]);
-    if(W>=560)h+=tx(W-mr+8,p[N-1][1]+3.5,k[1],'start');
-  });
-  mount(svg,W,H,h);
-}
-
-
 /* ---------- BRAIN: submitted pipelines ---------- */
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function renderSubmitted(){
@@ -1591,6 +1586,47 @@ function alRender(){
   delete c1.legend;drawChart($('#a-s1'),c1);drawChart($('#a-s2'),c2);
 }
 
+/* ---------- evidence map: one dot per test, placed by |t|, 5% line at 1.96 ---------- */
+var TESTS=[["Stocks joining the S&P 400 jump", 17.6, "Do stocks jump when they join the S&P 400?", "They open 6.6% above the market the next morning, since 2020. It happens before you can trade it, and nothing is left after that open.", "https://github.com/rxj0102/index-drift-alpha"], ["VIX sits too high", 10.2, "Is VIX higher than the volatility that follows?", "By 4.1 points on average since 1995. Selling the gap earns money until a crash takes a large part of it back.", "https://quanter-site.vercel.app/research/vix-premium-and-spy-surface"], ["GJR-GARCH beats HAR", 6.7, "Does a 1993 volatility model beat the popular HAR?", "At one day ahead, clearly. No machine learning model I tried was significantly better than it.", "https://quanter-site.vercel.app/research/regime-aware-volatility"], ["Random forest beats HAR", 5.7, "Can machine learning beat HAR at forecasting volatility?", "At one day ahead, yes. At 22 days the advantage is gone.", "https://quanter-site.vercel.app/research/regime-aware-volatility"], ["Late Congress filings", 3.4, "Do late filings by members of Congress say anything?", "They do, but against the member. After a late filing the stock moves the wrong way for whoever made the trade.", "https://github.com/rxj0102/congressional-trading-alpha"], ["Look-ahead flatters momentum", 3.37, "Does using today's index list flatter a momentum backtest?", "It adds 3.8% a year that nobody could have earned.", "https://github.com/rxj0102/factor-research"], ["Trading at the signal close", 2.8, "Does it matter if a crypto backtest trades at the same close it reads?", "It adds 32% a year to a one week strategy. That is an error in the test, not a return.", "https://github.com/rxj0102/crypto-stat-arb"], ["ML ranks assets", 2.4, "Can machine learning rank 13 assets better than chance?", "Slightly. Trading costs then use up the whole gain.", "https://quanter-site.vercel.app/research/ml-views-multi-asset"], ["Crypto two-week momentum", 2.26, "Do crypto coins that rose for two weeks keep rising?", "It looks that way until you count the five versions I tried. Corrected for that, p is 0.12.", "https://github.com/rxj0102/crypto-stat-arb"], ["Cointegrated pairs", 2.1, "Does a cointegration test find better pairs to trade?", "Better than trading every pair, yes. But the chosen pairs earn only 0.1% a year after costs.", "https://github.com/rxj0102/stat-arb-pairs"], ["Realized skewness", 1.73, "Do stocks with negative skewness earn more?", "2.7% a year from 2005 to 2022, not enough to rule out luck.", "https://quanter-site.vercel.app/research/behavioral-signals-cross-section"], ["Cutting risk in turbulent markets", 1.7, "Does cutting exposure when volatility is high pay off?", "It adds 2.5% a year to the market since 1931, but not reliably, and it is significant for none of 13 series.", "https://github.com/rxj0102/Regime-Analysis"], ["Sentiment and mispricing", 1.5, "Do option prices get more distorted when investors are optimistic?", "The slope has the opposite sign to the one I predicted, and it is not significant.", "https://github.com/rxj0102/behavioral-pricing-kernel"], ["Crypto 12-week momentum", 1.31, "Do crypto winners over 12 weeks keep winning?", "No. The sign is negative and not significant.", "https://github.com/rxj0102/crypto-stat-arb"], ["Probability weighting", 1.1, "Does a behavioral model explain option prices better?", "It seemed to, until I found and fixed a flaw in my simulation. Then the edge disappeared.", "https://github.com/rxj0102/behavioral-pricing-kernel"], ["Short-term reversal", 1.09, "Do last month's losing stocks bounce back?", "They did before 2005. From 2005 to 2022 the result points the other way.", "https://quanter-site.vercel.app/research/behavioral-signals-cross-section"], ["Copying Congress", 0.8, "Can you profit by copying Congress?", "No. From the day after a filing, purchases minus sales earn -0.13% over 20 trading days.", "https://github.com/rxj0102/congressional-trading-alpha"], ["52-week high", 0.59, "Do stocks near their 52-week high keep winning?", "3.4% a year from 2005 to 2022, well within the range of luck.", "https://quanter-site.vercel.app/research/behavioral-signals-cross-section"], ["ML beats equal weight", 0.48, "Does machine learning beat splitting money equally?", "No. It earned a Sharpe ratio of 0.56 against 0.60. The test gives p = 0.63, shown here as the equivalent t.", "https://quanter-site.vercel.app/research/ml-views-multi-asset"], ["Pairs trading after costs", 0.14, "Does pairs trading make money after costs?", "0.1% a year over 61 years. That is zero in practice.", "https://github.com/rxj0102/stat-arb-pairs"], ["Hidden 13F positions", 0.1, "Do hedge funds hide their best ideas?", "Hidden positions returned 7.5% against 7.0% for the ones shown. The gap is noise.", "https://github.com/rxj0102/13f-timestamp-alpha"]];
+var mapSel=0,CUT=1.96;
+function drawMap(){
+  var el=$('#map'),W=el.clientWidth,small=window.innerWidth<=860,split=0.57*W,top=small?34:40,lane=small?27:34;
+  var x=function(t){return t<=CUT?10+(split-24)*t/CUT:split+14+(W-split-34)*Math.log(t/CUT)/Math.log(18.5/CUT)};
+  el.innerHTML='';
+  if(small){var bg=document.createElement('div');bg.style.cssText='position:absolute;top:0;bottom:24px;left:'+split+'px;right:calc(-1*var(--pad));background:var(--tint);border-left:2px solid var(--blue)';el.appendChild(bg)}
+  var used=[],max=0,items=TESTS.map(function(d,i){
+    var b=document.createElement('button');b.type='button';b.className='pt'+(d[1]>CUT?' y':'');b.setAttribute('aria-pressed',i===mapSel);b.setAttribute('aria-label',d[0]+', t = '+d[1]);
+    b.innerHTML='<i></i><span>'+esc(d[0])+'</span>';b.onclick=function(){mapSel=i;drawMap();$('#map').querySelectorAll('.pt')[i].focus({preventScroll:true})};el.appendChild(b);
+    return {b:b,t:d[1],i:i}});
+  items.slice().sort(function(p,q){return p.t>CUT&&q.t>CUT?q.t-p.t:q.t-p.t}).forEach(function(o){
+    var w=small?22:o.b.offsetWidth+16,cx=x(o.t),lim=o.t>CUT?W+8:split-6,back=!small&&cx-7+w-10>lim;
+    if(back)o.b.classList.add('back');
+    var a=back?cx+7-w+16:cx-7,z=a+w,k=0;
+    while((used[k]||[]).some(function(u){return a<u[1]&&z>u[0]}))k++;
+    (used[k]=used[k]||[]).push([a,z]);max=Math.max(max,k);
+    o.b.style.left=(back?cx+7-o.b.offsetWidth:cx-7)+'px';o.b.style.top=(top+k*lane)+'px';if(small)o.b.style.height='27px'});
+  var H=top+(max+1)*lane+32;el.style.height=H+'px';
+  var add=function(c,t,s){var e=document.createElement('div');e.className=c;e.textContent=t;e.style.cssText=s;el.appendChild(e)};
+  add('side',small?'Could be luck':'Could easily be luck','right:'+(W-split+12)+'px');
+  add('side y',small?'Hard to explain by luck':'Hard to explain by luck','left:'+(split+12)+'px'+(small?';font-size:14px':''));
+  [0,1,5,10].forEach(function(t){add('axis-l',t===0?(small?'t = 0':'t = 0'):t,'left:'+Math.max(16,x(t))+'px')});
+  add('axis-l','1.96','left:'+split+'px;background:none;color:var(--blue);font-weight:640'+(small?'':';padding:0 6px;background:linear-gradient(90deg,#fff 50%,var(--tint) 50%)'));
+  var d=TESTS[mapSel],r=$('#read');r.classList.toggle('no',d[1]<=CUT);
+  r.querySelector('h2').textContent=d[2];r.querySelector('.t').textContent='t = '+d[1];
+  r.querySelector('.r p').innerHTML=esc(d[3])+' <a href="'+d[4]+'">'+(d[4].indexOf('quanter')>0?'Read the study':'See the project')+'</a>';
+}
+/* ---------- work filter; a link such as ?for=risk opens the page already filtered ---------- */
+var ROLE={research:'q',risk:'r',finance:'f',engineering:'e'},FIRST=6;
+function showRole(r,all){
+  var n=0;document.querySelectorAll('.job').forEach(function(j,i){var ok=r==='all'?(all||i<FIRST):j.dataset.role.split(' ').indexOf(r)>=0;j.hidden=!ok;if(ok)n++});
+  document.querySelectorAll('#roles button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.r===r)});
+  $('#all').hidden=r!=='all'||all;
+}
+$('#roles').addEventListener('click',function(e){var b=e.target.closest('button');if(b)showRole(b.dataset.r,false)});
+$('#all button').addEventListener('click',function(){showRole('all',true)});
+showRole(ROLE[new URLSearchParams(location.search).get('for')]||'all',false);
+drawMap();redraws.push(drawMap);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawMap);
+
 /* ---------- wire up ---------- */
 bind(['#f-s','#f-r','#f-t'],drawF);
 renderSubmitted();renderScoreTable();
@@ -1603,12 +1639,11 @@ $('#pdetail').addEventListener('input',function(e){if(e.target.closest('#d-ctl')
 $('#pdetail').addEventListener('change',function(e){if(e.target.closest('#d-ctl'))updateDemo()});
 $('#pdetail').addEventListener('click',function(e){if(e.target.closest('#d-new')){cur.seed+=1;updateDemo()}});
 selectCat(CATS[0].id);
-redraws.push(drawHero,drawScores,drawF,drawP,alRender,function(){updateDemo()});
+redraws.push(drawScores,drawF,drawP,alRender,function(){updateDemo()});
 redraws.forEach(function(f){f()});
 $('#brain-more').addEventListener('toggle',function(){if(this.open)redraws.forEach(function(f){f()})});
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){redraws.forEach(function(f){f()})},120)});
 })();
 </script>
-
 </body>
 </html>
