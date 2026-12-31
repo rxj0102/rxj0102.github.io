@@ -129,6 +129,7 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
 .tbl td.n{white-space:nowrap}
 
 .also{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:20px}
+.hbs{display:grid;gap:7px;margin-top:14px}.hb{display:grid;grid-template-columns:132px minmax(0,1fr) 34px;gap:10px;align-items:center;font:12.5px var(--mono);color:var(--muted)}.hb i{height:8px;background:var(--surface-2);border-radius:2px;overflow:hidden}.hb b{display:block;height:100%;background:var(--accent)}.hb em{font-style:normal;color:var(--fg);text-align:right}
 .feat{margin:28px 0 12px;font-size:1.05rem}
 .also.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:1160px){.also.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -324,19 +325,44 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
 <section id="brain" class="sec">
   <p class="eyebrow">/worldquant-brain</p>
   <h2>WorldQuant BRAIN alphas</h2>
-  <p class="lede">BRAIN scores an alpha written in Fast Expression, a formula that assigns a weight to every stock each day. I iterate on expressions against the real platform checks. Below: the rules, the alphas I have submitted, the latest results on families still in progress, and two interactive pieces that explain why the checks bite.</p>
+  <p class="lede">BRAIN scores an alpha, a formula that gives every stock a weight each day. I have submitted <strong style="color:var(--fg)">874 alphas</strong> as of December 31, 2026, and all of them are active. Each one had to pass the checks below, on past data, before the platform accepted it.</p>
+  <div class="spec">
+    <div>
+      <h3>Grade the platform gave them</h3>
+      <div class="hbs">
+        <div class="hb"><span>Spectacular</span><i><b style="width:1.4%"></b></i><em>12</em></div>
+        <div class="hb"><span>Excellent</span><i><b style="width:9.5%"></b></i><em>83</em></div>
+        <div class="hb"><span>Good</span><i><b style="width:31.7%"></b></i><em>277</em></div>
+        <div class="hb"><span>Average</span><i><b style="width:55.8%"></b></i><em>488</em></div>
+        <div class="hb"><span>Inferior</span><i><b style="width:1.6%"></b></i><em>14</em></div>
+      </div>
+    </div>
+    <div>
+      <h3>Data they draw on</h3>
+      <div class="hbs">
+        <div class="hb"><span>Price and volume</span><i><b style="width:96.2%"></b></i><em>841</em></div>
+        <div class="hb"><span>Fundamental</span><i><b style="width:71.9%"></b></i><em>628</em></div>
+        <div class="hb"><span>News</span><i><b style="width:69.6%"></b></i><em>608</em></div>
+        <div class="hb"><span>Analyst estimates</span><i><b style="width:62.0%"></b></i><em>542</em></div>
+        <div class="hb"><span>Options</span><i><b style="width:48.3%"></b></i><em>422</em></div>
+        <div class="hb"><span>Social media</span><i><b style="width:18.9%"></b></i><em>165</em></div>
+        <div class="hb"><span>Model</span><i><b style="width:3.9%"></b></i><em>34</em></div>
+      </div>
+    </div>
+  </div>
+  <p class="fine" style="margin-bottom:32px">Most alphas combine several kinds of data, so the second list adds up to more than 874. A count is not a track record: with this many formulas, some look good on past data by luck. That problem is why I built <a href="https://github.com/rxj0102/alphaledger" target="_blank" rel="noopener">alphaledger</a>.</p>
 
   <div class="spec">
     <div>
-      <h3>Fixed settings</h3>
+      <h3>Usual settings</h3>
       <dl class="kv">
         <dt>instrument</dt><dd>Equity, USA</dd>
-        <dt>delay</dt><dd>1</dd>
-        <dt>neutralization</dt><dd>Subindustry</dd>
-        <dt>decay</dt><dd>4</dd>
+        <dt>delay</dt><dd>1 day, for 872 of 874</dd>
+        <dt>neutralization</dt><dd>Subindustry, for 707 of 874</dd>
+        <dt>decay</dt><dd>set per alpha</dd>
         <dt>truncation</dt><dd>0.08</dd>
         <dt>pasteurization</dt><dd>On</dd>
-        <dt>universe</dt><dd>TOP500 or TOP3000, per alpha</dd>
+        <dt>universe</dt><dd>TOP3000, for 802 of 874</dd>
       </dl>
     </div>
     <div>
@@ -353,14 +379,14 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
   </div>
 
   <div class="sub">
-    <h3>Submitted alphas, read step by step</h3>
+    <h3>Three alphas, read step by step</h3>
     <p class="lede" style="margin-bottom:8px">Each expression is a pipeline. Read the chips left to right.</p>
     <div id="submitted"></div>
   </div>
 
   <div class="sub">
-    <h3>Alpha library</h3>
-    <p class="lede" style="margin-bottom:12px">Every alpha I have logged, grouped by the kind of data it uses. Pick a family, sort the table, and select a row to read the full expression and see what it is built from. Figures are the values the platform reported. Families are assigned from the data fields an expression uses, and Blend means fundamental fields combined with price or volume.</p>
+    <h3>A sample of 46, in detail</h3>
+    <p class="lede" style="margin-bottom:12px">A sample from my earlier work, grouped by the kind of data each alpha uses. Pick a family, sort the table, and select a row to read the full expression and see what it is built from. Figures are the values the platform reported. Families are assigned from the data fields an expression uses, and Blend means fundamental fields combined with price or volume.</p>
     <div class="chips" id="a-chips"></div>
     <div class="tabs" id="a-tabs" role="group" aria-label="Alpha families"></div>
     <div class="demo" id="a-charts"></div>
@@ -371,9 +397,9 @@ footer{padding-block:40px 56px;border-top:1px solid var(--line);font:12px/1.6 va
   <div class="sub">
     <div class="sub-head">
       <div>
-        <h3>Results on families in progress</h3>
-        <p style="color:var(--muted)">Latest numbers I logged for each family. Pending variants are not shown. Two of the three have strong Sharpe and still fail, and the table shows why.</p>
-        <p style="color:var(--muted)">Fitness grows with the square root of returns per unit of turnover. Moving from 0.55 to 1.0 at the same Sharpe needs about 3.3 times the return per unit of turnover. That gap is the work.</p>
+        <h3>Three ideas that did not pass</h3>
+        <p style="color:var(--muted)">The best version I logged of each. Two of the three have a strong Sharpe ratio and still fail, and the table shows why.</p>
+        <p style="color:var(--muted)">Fitness grows with the square root of returns per unit of turnover. Moving from 0.55 to 1.0 at the same Sharpe needs about 3.3 times the return per unit of turnover. That gap is why these stayed out.</p>
       </div>
       <div class="demo">
         <svg id="s-svg" class="chart" role="img" aria-label="Sharpe and Fitness against the pass thresholds"></svg>
